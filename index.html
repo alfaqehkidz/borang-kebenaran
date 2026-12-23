@@ -781,6 +781,16 @@
                         </button>
                     </div>
                 </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+                    <p id="records-sync-note" class="text-[11px] text-slate-500">Data akan disegerakkan secara automatik dari Google Sheets apabila dibuka.</p>
+                    <button type="button" id="btn-records-refresh"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold transition cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Muat Semula dari Google Sheets
+                    </button>
+                </div>
             </div>
 
             <!-- Senarai Kad Rekod -->
@@ -986,9 +996,6 @@
                 </button>
             </div>
 
-            <p id="admin-default-hint" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2.5">
-                PIN lalai buat kali pertama: <strong>1234</strong>. Sila tukar selepas log masuk.
-            </p>
             <p id="admin-login-error" class="hidden text-xs font-medium text-rose-600 mt-2"></p>
 
             <div class="flex items-center justify-end gap-2 mt-5">
@@ -1054,7 +1061,7 @@
             const STORAGE_KEY_ADMIN_PIN = 'alfaqeh_kidz_admin_pin_v1';
             const STORAGE_KEY_GS_URL = 'alfaqeh_kidz_gs_webapp_url_v1';
             const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbwUi0eNLp39XdQmqA8qfAWN097TKiS-f1kuKgkGDZ4rRTuh4f9DSFMMNlVI9f7lvj0b/exec';
-            const DEFAULT_ADMIN_PIN = '1234';
+            const DEFAULT_ADMIN_PIN = '13579';
             const PIN_SALT = 'alfaqeh_kidz_salt_2026:';
 
             const DEFAULT_PLATFORMS = [
@@ -1141,13 +1148,13 @@
                 return digits;
             }
 
-            // Neutralisasi formula injection bagi fail CSV Excel
             function csvSafeCell(value) {
-                let text = String(value == null ? '' : value);
-                if (/^[=+\-@\t\r]/.test(text)) {
-                    text = "'" + text;
+                let s = String(value == null ? '' : value).replace(/\r?\n/g, ' ');
+                // Elak CSV formula injection
+                if (/^[=+\-@\t\r]/.test(s)) {
+                    s = "'" + s;
                 }
-                return `"${text.replace(/"/g, '""')}"`;
+                return `"${s.replace(/"/g, '""')}"`;
             }
 
             function loadRecordsFromStorage() {
@@ -1161,9 +1168,9 @@
                         }
                     }
                 } catch (err) {
-                    // Guna fallback memori jika storan pelayar disekat
+                    // Fallback kepada memori jika localStorage disekat
                 }
-                return memoryRecords;
+                return Array.isArray(memoryRecords) ? memoryRecords : [];
             }
 
             function saveRecordsToStorage(records) {
@@ -1171,7 +1178,7 @@
                 try {
                     window.localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(memoryRecords));
                 } catch (err) {
-                    showToast('Rekod disimpan dalam sesi semasa (storan pelayar terhad).', 'info');
+                    // Abaikan jika storan pelayar disekat
                 }
             }
 
@@ -1273,6 +1280,7 @@
                     await fetch(url, {
                         method: 'POST',
                         mode: 'no-cors',
+                        redirect: 'follow',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
                             action: 'upsert',
@@ -1291,35 +1299,43 @@
                 }
             }
 
-            async function pullRecordsFromGoogleSheets() {
+            async function pullRecordsFromGoogleSheets(silent) {
                 if (!isAdmin) {
-                    openAdminLoginModal('records');
+                    if (!silent) openAdminLoginModal('records');
                     return;
                 }
                 const url = getGoogleSheetsUrl();
                 if (!url) {
-                    showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
-                    const el = $('gsWebAppUrl');
-                    if (el) el.focus();
+                    if (!silent) {
+                        showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+                        const el = $('gsWebAppUrl');
+                        if (el) el.focus();
+                    }
                     return;
                 }
 
-                showToast('Menarik rekod daripada Google Sheets...', 'info');
+                const noteEl = $('records-sync-note');
+                if (noteEl) noteEl.textContent = 'Menyegerakkan rekod terkini daripada Google Sheets...';
+                if (!silent) showToast('Menarik rekod daripada Google Sheets...', 'info');
                 try {
                     const sep = url.includes('?') ? '&' : '?';
                     const res = await fetch(`${url}${sep}action=list&t=${Date.now()}`, {
-                        method: 'GET'
+                        method: 'GET',
+                        redirect: 'follow'
                     });
                     const data = await res.json();
                     if (!data || !Array.isArray(data.records)) {
-                        showToast('Format data Google Sheets tidak sah.', 'error');
+                        if (noteEl) noteEl.textContent = 'Format data Google Sheets tidak sah.';
+                        if (!silent) showToast('Format data Google Sheets tidak sah.', 'error');
                         return;
                     }
                     saveRecordsToStorage(data.records);
                     renderRecords();
-                    showToast(`Berjaya menarik ${data.records.length} rekod dari Google Sheets.`, 'success');
+                    if (noteEl) noteEl.textContent = `Disegerakkan dari Google Sheets (${data.records.length} rekod).`;
+                    if (!silent) showToast(`Berjaya menarik ${data.records.length} rekod dari Google Sheets.`, 'success');
                 } catch (err) {
-                    showToast('Tidak dapat membaca data dari Google Sheets. Pastikan Web App ditetapkan kepada "Anyone".', 'error');
+                    if (noteEl) noteEl.textContent = 'Gagal menyegerakkan dari Google Sheets. Pastikan Web App ditetapkan kepada "Anyone".';
+                    if (!silent) showToast('Tidak dapat membaca data dari Google Sheets. Pastikan Web App ditetapkan kepada "Anyone".', 'error');
                 }
             }
 
@@ -1565,7 +1581,6 @@
                 const modal = $('admin-login-modal');
                 const input = $('admin-pin-input');
                 const errEl = $('admin-login-error');
-                const hintEl = $('admin-default-hint');
                 if (!modal || !input) return;
 
                 input.value = '';
@@ -1573,9 +1588,6 @@
                 if (errEl) {
                     errEl.textContent = '';
                     errEl.classList.add('hidden');
-                }
-                if (hintEl) {
-                    hintEl.classList.toggle('hidden', Boolean(getStoredPinRecord()));
                 }
                 modal.classList.remove('hidden');
                 window.setTimeout(() => input.focus(), 60);
@@ -2322,6 +2334,9 @@ Surat ini boleh dicetak dan ditandatangani oleh ibu bapa sebelum dihantar ke pih
                     });
                 } else if (tabName === 'records') {
                     renderRecords();
+                    if (getGoogleSheetsUrl()) {
+                        pullRecordsFromGoogleSheets(true);
+                    }
                 } else if (tabName === 'preview') {
                     updatePreview();
                 }
@@ -2885,7 +2900,11 @@ Surat ini boleh dicetak dan ditandatangani oleh ibu bapa sebelum dihantar ke pih
                 }
                 const btnGsPull = $('btn-gs-sync-pull');
                 if (btnGsPull) {
-                    btnGsPull.addEventListener('click', pullRecordsFromGoogleSheets);
+                    btnGsPull.addEventListener('click', () => pullRecordsFromGoogleSheets(false));
+                }
+                const btnRecordsRefresh = $('btn-records-refresh');
+                if (btnRecordsRefresh) {
+                    btnRecordsRefresh.addEventListener('click', () => pullRecordsFromGoogleSheets(false));
                 }
                 const btnGsPushAll = $('btn-gs-sync-push-all');
                 if (btnGsPushAll) {
