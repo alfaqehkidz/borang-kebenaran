@@ -1,0 +1,3132 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Akuan Kebenaran - Tadika Alfaqeh Kidz</title>
+
+    <!-- Fon Inter untuk paparan yang kemas dan profesional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN & Konfigurasi Tema -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Gaya asas & latar belakang lembut ala kad moden */
+        html, body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%, #f1f5f9 100%);
+            min-height: 100vh;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Animasi peralihan lembut */
+        .fade-in {
+            animation: fadeIn 0.22s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Kanvas tandatangan digital (halang skrol ketika melukis pada telefon) */
+        .sig-canvas {
+            display: block;
+            width: 100%;
+            height: 170px;
+            touch-action: none;
+            cursor: crosshair;
+            background-color: #ffffff;
+            background-image: linear-gradient(transparent 95%, #e2e8f0 95%);
+            background-size: 100% 34px;
+        }
+
+        /* Sorok penanda lalai <details> dan animasikan chevron */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .details-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Paparan kertas surat rasmi A4 */
+        .a4-scroll-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 0.75rem;
+        }
+
+        .a4-paper {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 15mm 18mm;
+            background: #ffffff;
+            color: #111827;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Kawalan paparan khas Admin (disorok sepenuhnya bagi ibu bapa) */
+        body:not(.admin-mode) .admin-only {
+            display: none !important;
+        }
+
+        body.admin-mode .admin-lock-icon {
+            display: none !important;
+        }
+
+        body:not(.admin-mode) .guest-only {
+            display: inline-flex;
+        }
+
+        body.admin-mode .guest-only {
+            display: none !important;
+        }
+
+        #print-admin-only-notice {
+            display: none;
+        }
+
+        /* Kekalkan ketepatan warna logo & lencana ketika dicetak */
+        .exact-color {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        /* Peraturan khas cetakan A4 */
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
+
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                min-height: auto !important;
+                overflow: visible !important;
+            }
+
+            .no-print,
+            #view-form,
+            #view-records,
+            #toast-container,
+            #confirm-modal,
+            #admin-login-modal,
+            #admin-change-pin-modal {
+                display: none !important;
+            }
+
+            body.admin-mode #view-preview {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            body:not(.admin-mode) #view-preview {
+                display: none !important;
+            }
+
+            body:not(.admin-mode) #print-admin-only-notice {
+                display: block !important;
+                padding: 28mm 14mm;
+                text-align: center;
+                font-size: 14px;
+                color: #334155;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .a4-scroll-wrap {
+                overflow: visible !important;
+                padding: 0 !important;
+            }
+
+            .a4-paper {
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 6mm 8mm !important;
+                margin: 0 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ================= KEPALA APLIKASI & NAVIGASI ================= -->
+    <header class="no-print max-w-4xl mx-auto px-4 pt-6 sm:pt-8 pb-4">
+        <!-- Kad Logo & Tajuk Berpusat -->
+        <div class="text-center mb-5">
+            <div class="inline-flex items-center justify-center bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-200/80 mb-3 exact-color">
+                <!-- Logo Vektor SVG Rasmi ALFAQEH KiDZ -->
+                <svg viewBox="0 0 560 116" class="h-10 sm:h-12 w-auto" role="img" aria-label="Logo ALFAQEH KiDZ Generasi Hebat Pintar Soleh">
+                    <g transform="translate(280, 68) skewX(-8)">
+                        <text x="0" y="0" text-anchor="middle" fill="#E31E24"
+                            font-family="Inter, Arial Black, Arial, sans-serif"
+                            font-weight="900" font-size="68" letter-spacing="1.5">ALFAQEH KiDZ</text>
+                    </g>
+                    <text x="280" y="102" text-anchor="middle" fill="#1E293B"
+                        font-family="Inter, Arial, sans-serif"
+                        font-weight="700" font-size="19.5" letter-spacing="4.2">GENERASI HEBAT PINTAR SOLEH</text>
+                </svg>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Tadika Alfaqeh Kidz</h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Surat Akuan Kebenaran Penggunaan Gambar &amp; Video Anak</p>
+        </div>
+
+        <!-- Bar Tab Navigasi -->
+        <nav class="bg-white/95 backdrop-blur-sm p-1.5 rounded-2xl shadow-sm border border-slate-200/80 grid grid-cols-3 gap-1.5" aria-label="Navigasi utama">
+            <button type="button" id="tab-form" data-tab="form"
+                class="tab-btn flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-500 text-white shadow-sm">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <span class="truncate">Isi Borang</span>
+            </button>
+
+            <button type="button" id="tab-records" data-tab="records" title="Hanya untuk Admin"
+                class="tab-btn flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path>
+                </svg>
+                <span class="truncate">Rekod</span>
+                <!-- Ikon kunci dipaparkan ketika belum log masuk sebagai Admin -->
+                <svg class="admin-lock-icon w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                <span id="records-badge" class="admin-only inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-bold bg-slate-200/80 text-slate-700">0</span>
+            </button>
+
+            <button type="button" id="tab-preview" data-tab="preview" title="Hanya untuk Admin"
+                class="tab-btn flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                </svg>
+                <span class="truncate">Surat A4</span>
+                <!-- Ikon kunci dipaparkan ketika belum log masuk sebagai Admin -->
+                <svg class="admin-lock-icon w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Bar status Mod Admin & utiliti pantas -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+            <!-- Kawalan Log Masuk / Keluar Admin -->
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="guest-only items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-600">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                    Mod Ibu Bapa
+                </span>
+                <button type="button" id="btn-admin-login"
+                    class="guest-only items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    Log Masuk Admin
+                </button>
+
+                <span class="admin-only inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-700">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Mod Admin Aktif
+                </span>
+                <button type="button" id="btn-admin-change-pin"
+                    class="admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-brand-300 hover:text-brand-700 transition cursor-pointer shadow-sm">
+                    Tukar PIN
+                </button>
+                <button type="button" id="btn-admin-logout"
+                    class="admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer shadow-sm">
+                    Log Keluar Admin
+                </button>
+            </div>
+
+            <!-- Utiliti pantas -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btn-copy-top"
+                    class="admin-only inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-brand-300 hover:text-brand-700 transition cursor-pointer shadow-sm">
+                    <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    Salin Teks
+                </button>
+                <button type="button" id="btn-reset-top"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-rose-600 hover:bg-rose-50 hover:border-rose-200 transition cursor-pointer shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Kosongkan
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= KANDUNGAN UTAMA ================= -->
+    <main class="max-w-4xl mx-auto px-4 pb-14">
+
+        <!-- =======================================================
+             PAPARAN 1: BORANG ISIAN IBU/BAPA/PENJAGA
+             ======================================================= -->
+        <section id="view-form" class="fade-in">
+            <!-- Sepanduk mod kemas kini rekod sedia ada (Admin sahaja) -->
+            <div id="editing-indicator" class="admin-only hidden mb-4 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-amber-800">
+                    <svg class="w-4 h-4 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    <span>Sedang menyunting rekod: <strong id="editing-child-name">-</strong></span>
+                </div>
+                <button type="button" id="btn-cancel-edit"
+                    class="text-xs font-semibold text-amber-900 bg-amber-200/70 hover:bg-amber-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                    Batal Suntingan
+                </button>
+            </div>
+
+            <!-- Kad Pengesahan Hantaran untuk Ibu Bapa (tanpa dedah rekod atau Surat A4) -->
+            <div id="parent-submit-success" class="hidden bg-white rounded-3xl shadow-sm border border-emerald-200 p-6 sm:p-10 text-center fade-in">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 mb-4">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Terima Kasih! Borang Telah Dihantar</h2>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-md mx-auto leading-relaxed">
+                    Keputusan kebenaran anda telah berjaya direkodkan. Rekod dan cetakan Surat Rasmi A4 akan diuruskan oleh pihak pengurusan <strong>Tadika Alfaqeh Kidz</strong>.
+                </p>
+
+                <div class="mt-6 max-w-md mx-auto rounded-2xl bg-slate-50 border border-slate-200 p-4 text-left space-y-2 text-xs sm:text-sm">
+                    <div class="flex justify-between gap-3">
+                        <span class="text-slate-500">Nama Anak</span>
+                        <span id="success-child-name" class="font-semibold text-slate-900 text-right">-</span>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <span class="text-slate-500">Umur / Cawangan</span>
+                        <span id="success-age-branch" class="font-medium text-slate-800 text-right">-</span>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <span class="text-slate-500">Penjaga</span>
+                        <span id="success-parent-name" class="font-medium text-slate-800 text-right">-</span>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <span class="text-slate-500">Status</span>
+                        <span id="success-status" class="font-bold text-right">-</span>
+                    </div>
+                    <div class="flex justify-between gap-3">
+                        <span class="text-slate-500">Tarikh</span>
+                        <span id="success-date" class="font-medium text-slate-800 text-right">-</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <button type="button" id="btn-new-parent-submission"
+                        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-sm font-semibold text-white shadow-md shadow-brand-500/25 transition cursor-pointer">
+                        Isi Borang Baharu
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kad Utama Borang -->
+            <div id="form-card" class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
+
+                <!-- Ucapan Aluan Neutral (tanpa andaian kebenaran awal) -->
+                <div class="px-5 sm:px-8 pt-6 pb-5 bg-gradient-to-br from-brand-50/90 to-sky-50/40 border-b border-brand-100/80">
+                    <p class="text-sm font-semibold text-brand-800 mb-1">Kepada Ibu Bapa / Penjaga yang dihormati,</p>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Kami amat menghormati privasi keluarga anda. Sila lengkapkan maklumat di bawah serta nyatakan keputusan anda sama ada memberi atau tidak memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak anda.
+                    </p>
+                </div>
+
+                <!-- ===== BAHAGIAN A: MAKLUMAT IBU/BAPA/PENJAGA & ANAK ===== -->
+                <div class="px-5 sm:px-8 py-6 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-100 text-brand-700 text-xs font-extrabold">A</span>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900">Maklumat Ibu/Bapa/Penjaga &amp; Anak</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Nama Ibu/Bapa/Penjaga -->
+                        <div>
+                            <label for="parentName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Nama Ibu/Bapa/Penjaga <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="parentName" placeholder="Contoh: Ahmad bin Abdullah" autocomplete="name"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                        </div>
+
+                        <!-- No. Kad Pengenalan -->
+                        <div>
+                            <label for="parentIC" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                No. Kad Pengenalan <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="parentIC" inputmode="numeric" maxlength="14" placeholder="Contoh: 900101-10-1234"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                        </div>
+
+                        <!-- Nama Anak -->
+                        <div class="sm:col-span-2">
+                            <label for="childName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Nama Anak <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="childName" placeholder="Contoh: Muhammad Adam bin Ahmad"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                        </div>
+
+                        <!-- Umur -->
+                        <div>
+                            <label for="childAge" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Umur <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="childAge"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                                <option value="">-- Pilih Umur --</option>
+                                <option value="2 Tahun">2 Tahun</option>
+                                <option value="3 Tahun">3 Tahun</option>
+                                <option value="4 Tahun">4 Tahun</option>
+                                <option value="5 Tahun">5 Tahun</option>
+                                <option value="6 Tahun">6 Tahun</option>
+                            </select>
+                        </div>
+
+                        <!-- Cawangan -->
+                        <div>
+                            <label for="branch" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Cawangan <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="branch"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                                <option value="">-- Pilih Cawangan --</option>
+                                <option value="KM">KM</option>
+                                <option value="VP">VP</option>
+                                <option value="DK A">DK A</option>
+                                <option value="DK B">DK B</option>
+                                <option value="U19">U19</option>
+                                <option value="BRP">BRP</option>
+                            </select>
+                        </div>
+
+                        <!-- No. Telefon (Pilihan) -->
+                        <div class="sm:col-span-2">
+                            <label for="parentPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                No. Telefon / WhatsApp <span class="font-normal text-slate-400">(Pilihan)</span>
+                            </label>
+                            <input type="tel" id="parentPhone" inputmode="tel" maxlength="20" placeholder="Contoh: 012-3456789"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== BAHAGIAN B: KEPUTUSAN KEBENARAN ===== -->
+                <div class="px-5 sm:px-8 py-6 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-100 text-brand-700 text-xs font-extrabold">B</span>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900">Keputusan Kebenaran <span class="text-rose-500">*</span></h2>
+                    </div>
+
+                    <!-- Pilihan Radio (tiada pilihan lalai) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label id="card-agree" class="flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-300 cursor-pointer transition select-none">
+                            <input type="radio" name="consentStatus" value="SETUJU" class="mt-0.5 w-4 h-4 accent-emerald-600 cursor-pointer">
+                            <div>
+                                <span class="block text-sm font-bold text-slate-900">Memberi Kebenaran</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">Benarkan penggunaan gambar &amp; video anak di saluran rasmi tadika.</span>
+                            </div>
+                        </label>
+
+                        <label id="card-decline" class="flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-300 cursor-pointer transition select-none">
+                            <input type="radio" name="consentStatus" value="TIDAK SETUJU" class="mt-0.5 w-4 h-4 accent-rose-600 cursor-pointer">
+                            <div>
+                                <span class="block text-sm font-bold text-slate-900">Tidak Memberi Kebenaran</span>
+                                <span class="block text-xs text-slate-500 mt-0.5">Jangan gunakan gambar &amp; video anak untuk tujuan promosi umum.</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Panduan ketika belum membuat pilihan -->
+                    <div id="consent-prompt-hint" class="mt-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 px-4 py-3 text-xs sm:text-sm text-slate-500 text-center">
+                        Sila pilih sama ada <strong>Memberi Kebenaran</strong> atau <strong>Tidak Memberi Kebenaran</strong> di atas.
+                    </div>
+
+                    <!-- Ayat Kebenaran Penuh Asal (HANYA MUNCUL JIKA PILIH "MEMBERI KEBENARAN") -->
+                    <div id="consent-agree-box" class="hidden mt-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 sm:p-5 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-3 fade-in">
+                        <p>
+                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi seperti:
+                        </p>
+
+                        <!-- Senarai 5 Platform Asal (boleh disemak mengikut pilihan ibu bapa) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 py-1 pl-1">
+                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
+                                <input type="checkbox" name="platform" value="Facebook" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                                <span class="font-medium text-slate-800">Facebook</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
+                                <input type="checkbox" name="platform" value="Instagram" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                                <span class="font-medium text-slate-800">Instagram</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
+                                <input type="checkbox" name="platform" value="TikTok" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                                <span class="font-medium text-slate-800">TikTok</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
+                                <input type="checkbox" name="platform" value="Laman web rasmi" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                                <span class="font-medium text-slate-800">Laman web rasmi</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition sm:col-span-2">
+                                <input type="checkbox" name="platform" value="Bahan promosi lain yang berkaitan" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                                <span class="font-medium text-slate-800">Bahan promosi lain yang berkaitan</span>
+                            </label>
+                        </div>
+
+                        <p>
+                            Saya memahami bahawa gambar dan video ini mungkin digunakan dalam bahan pemasaran dan promosi bagi memperkenalkan aktiviti serta program Tadika Alfaqeh Kidz kepada umum. Saya juga mengesahkan bahawa saya tidak akan menuntut sebarang bayaran, pampasan, atau royalti atas penggunaan gambar dan video tersebut.
+                        </p>
+                        <p>
+                            Saya bersetuju bahawa pihak tadika akan menggunakan bahan ini secara profesional dan bertanggungjawab tanpa mengaibkan mana-mana pihak. Sekiranya pada bila-bila masa saya ingin menarik balik kebenaran ini, saya akan memaklumkan secara bertulis kepada pihak pengurusan tadika.
+                        </p>
+                        <p class="font-semibold text-slate-900">
+                            Dengan ini, saya mengesahkan dan bersetuju dengan syarat-syarat yang dinyatakan dalam surat ini.
+                        </p>
+                    </div>
+
+                    <!-- Kenyataan Tidak Memberi Kebenaran -->
+                    <div id="consent-decline-box" class="hidden mt-5 rounded-2xl bg-rose-50/70 border border-rose-200 p-4 sm:p-5 text-xs sm:text-sm text-rose-900 leading-relaxed space-y-2 fade-in">
+                        <p class="font-semibold">
+                            Dengan ini, saya tidak memberi kebenaran kepada Tadika Alfaqeh Kidz untuk menggunakan gambar dan video anak saya bagi tujuan promosi atau perkongsian di platform media sosial rasmi serta bahan pemasaran umum.
+                        </p>
+                        <p class="text-rose-800">
+                            Pihak tadika akan menghormati keputusan ini. Sekiranya pada masa hadapan saya ingin mengemas kini keputusan kebenaran ini, saya akan memaklumkan kepada pihak pengurusan tadika secara bertulis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ===== BAHAGIAN C: TANDATANGAN IBU/BAPA/PENJAGA ===== -->
+                <div class="px-5 sm:px-8 py-6 border-b border-slate-100">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-brand-100 text-brand-700 text-xs font-extrabold">C</span>
+                            <h2 class="text-sm sm:text-base font-bold text-slate-900">Tandatangan Ibu/Bapa/Penjaga <span class="text-rose-500">*</span></h2>
+                        </div>
+                        <button type="button" id="btn-clear-parent-sig"
+                            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-rose-600 transition cursor-pointer">
+                            Padam Tandatangan
+                        </button>
+                    </div>
+
+                    <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white overflow-hidden focus-within:border-brand-400 transition">
+                        <canvas id="parentSigCanvas" class="sig-canvas" aria-label="Ruangan tandatangan ibu bapa atau penjaga"></canvas>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1.5">Tandatangan menggunakan jari (telefon/tablet) atau tetikus di dalam kotak di atas.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5">
+                            <span class="block text-[11px] font-medium text-slate-500">Nama Penuh Penandatangan</span>
+                            <span id="signerNameDisplay" class="block text-sm font-semibold text-slate-900 mt-0.5 truncate">-</span>
+                        </div>
+                        <div>
+                            <label for="signerDate" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Tarikh <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="date" id="signerDate"
+                                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Kotak Semak Pengesahan -->
+                    <label class="mt-4 flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+                        <input type="checkbox" id="parentAgreeCheck" class="mt-0.5 w-4 h-4 accent-brand-600 rounded cursor-pointer shrink-0">
+                        <span id="parentAgreeText" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Saya mengesahkan maklumat yang diberikan adalah benar dan ini merupakan keputusan rasmi saya selaku ibu/bapa/penjaga.
+                        </span>
+                    </label>
+                </div>
+
+                <!-- ===== BAHAGIAN D: PENGESAHAN PIHAK TADIKA & KEPALA SURAT (Admin sahaja) ===== -->
+                <details id="office-details" class="admin-only group border-b border-slate-100">
+                    <summary class="px-5 sm:px-8 py-4 flex items-center justify-between gap-2 cursor-pointer hover:bg-slate-50/80 transition select-none">
+                        <div class="flex items-center gap-2.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-800 text-white text-xs font-extrabold">D</span>
+                            <div>
+                                <h2 class="text-sm sm:text-base font-bold text-slate-900">Pengesahan Pihak Tadika &amp; Kepala Surat</h2>
+                                <p class="text-[11px] text-slate-500">Untuk kegunaan pejabat &amp; Admin sahaja</p>
+                            </div>
+                        </div>
+                        <svg class="details-chevron w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </summary>
+
+                    <div class="px-5 sm:px-8 pb-6 pt-2 space-y-6 bg-slate-50/40">
+                        <!-- Pengesahan oleh Pihak Tadika -->
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Pengesahan oleh Pihak Tadika</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="officerName" class="block text-xs font-medium text-slate-700 mb-1">Diterima oleh</label>
+                                    <input type="text" id="officerName" placeholder="Nama pegawai / guru"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="officerRole" class="block text-xs font-medium text-slate-700 mb-1">Jawatan</label>
+                                    <input type="text" id="officerRole" placeholder="Contoh: Pengetua / Pentadbir"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="officerDate" class="block text-xs font-medium text-slate-700 mb-1">Tarikh Diterima</label>
+                                    <input type="date" id="officerDate"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                </div>
+                            </div>
+
+                            <div class="mt-3">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="officerSigCanvas" class="text-xs font-medium text-slate-700">Tandatangan Staf / Penerima</label>
+                                    <button type="button" id="btn-clear-officer-sig"
+                                        class="text-[11px] font-medium text-slate-600 hover:text-rose-600 px-2 py-1 rounded-lg border border-slate-200 bg-white transition cursor-pointer">
+                                        Padam
+                                    </button>
+                                </div>
+                                <div class="rounded-xl border-2 border-dashed border-slate-300 bg-white overflow-hidden">
+                                    <canvas id="officerSigCanvas" class="sig-canvas" aria-label="Ruangan tandatangan pihak tadika"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tetapan Kepala Surat Rasmi A4 -->
+                        <div class="pt-4 border-t border-slate-200">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Tetapan Kepala Surat Rasmi A4</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="sm:col-span-2">
+                                    <label for="lhAddress" class="block text-xs font-medium text-slate-700 mb-1">Alamat Tadika</label>
+                                    <input type="text" id="lhAddress" placeholder="Contoh: No. 12, Jalan Melati, 47000 Sungai Buloh, Selangor"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="lhPhone" class="block text-xs font-medium text-slate-700 mb-1">No. Telefon Tadika</label>
+                                    <input type="text" id="lhPhone" placeholder="Contoh: 03-6150 1234"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                </div>
+                                <div>
+                                    <label for="lhEmail" class="block text-xs font-medium text-slate-700 mb-1">E-mel Rasmi Tadika</label>
+                                    <input type="email" id="lhEmail" placeholder="Contoh: admin@alfaqehkidz.edu.my"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integrasi Google Sheets (Admin sahaja) -->
+                        <div class="pt-4 border-t border-slate-200">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Sambungan Google Sheets</h3>
+                                <span id="gs-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-600">
+                                    Belum disambung
+                                </span>
+                            </div>
+                            <div class="space-y-2.5">
+                                <div>
+                                    <label for="gsWebAppUrl" class="block text-xs font-medium text-slate-700 mb-1">
+                                        URL Web App Google Apps Script
+                                    </label>
+                                    <input type="url" id="gsWebAppUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+                                        class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                                    <p class="text-[11px] text-slate-500 mt-1">
+                                        Setiap borang baharu yang dihantar akan terus masuk ke Google Sheets apabila URL ini diisi.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <button type="button" id="btn-gs-sync-pull"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+                                        Tarik Rekod dari Google Sheets
+                                    </button>
+                                    <button type="button" id="btn-gs-sync-push-all"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                        Hantar Semua Rekod Tempatan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- ===== BUTANG TINDAKAN UTAMA ===== -->
+                <div class="px-5 sm:px-8 py-5 bg-slate-50/70 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5">
+                    <button type="button" id="btn-view-preview"
+                        class="admin-only inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Pratonton Surat
+                    </button>
+                    <button type="button" id="btn-save-record"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-500 text-sm font-semibold text-white shadow-md shadow-brand-500/25 hover:bg-brand-600 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path>
+                        </svg>
+                        <span id="btn-save-record-label">Hantar Borang</span>
+                    </button>
+                    <button type="button" id="btn-save-and-preview"
+                        class="admin-only inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-brand-500 text-sm font-semibold text-white shadow-md shadow-brand-500/25 hover:bg-brand-600 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Simpan &amp; Lihat Surat A4
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =======================================================
+             PAPARAN 2: REKOD PENGURUSAN (ADMIN SAHAJA)
+             ======================================================= -->
+        <section id="view-records" class="hidden fade-in admin-only">
+            <!-- Kad Statistik Ringkas -->
+            <div class="grid grid-cols-3 gap-3 mb-4">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 text-center">
+                    <span class="block text-xs font-medium text-slate-500">Jumlah Rekod</span>
+                    <span id="stat-total" class="block text-2xl font-extrabold text-slate-900 mt-1">0</span>
+                </div>
+                <div class="bg-emerald-50/70 rounded-2xl border border-emerald-200 shadow-sm p-4 text-center">
+                    <span class="block text-xs font-medium text-emerald-700">Benarkan</span>
+                    <span id="stat-agree" class="block text-2xl font-extrabold text-emerald-700 mt-1">0</span>
+                </div>
+                <div class="bg-rose-50/70 rounded-2xl border border-rose-200 shadow-sm p-4 text-center">
+                    <span class="block text-xs font-medium text-rose-700">Tidak Benar</span>
+                    <span id="stat-decline" class="block text-2xl font-extrabold text-rose-700 mt-1">0</span>
+                </div>
+            </div>
+
+            <!-- Bar Carian, Tapisan & Eksport CSV -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 mb-4 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-5 relative">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                        </svg>
+                        <input type="search" id="searchInput" placeholder="Cari nama anak, penjaga, IC..."
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                    </div>
+                    <div class="sm:col-span-3">
+                        <select id="filterStatus" aria-label="Tapis mengikut status"
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                            <option value="ALL">Semua Status</option>
+                            <option value="SETUJU">Memberi Kebenaran</option>
+                            <option value="TIDAK SETUJU">Tidak Memberi Kebenaran</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <select id="filterBranch" aria-label="Tapis mengikut cawangan"
+                            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+                            <option value="ALL">Semua Cwg.</option>
+                            <option value="KM">KM</option>
+                            <option value="VP">VP</option>
+                            <option value="DK A">DK A</option>
+                            <option value="DK B">DK B</option>
+                            <option value="U19">U19</option>
+                            <option value="BRP">BRP</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button type="button" id="btn-export-csv"
+                            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+                            </svg>
+                            CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Senarai Kad Rekod -->
+            <div id="records-list" class="space-y-3"></div>
+        </section>
+
+        <!-- =======================================================
+             PAPARAN 3: PRATONTON & CETAKAN SURAT RASMI A4 (ADMIN SAHAJA)
+             ======================================================= -->
+        <section id="view-preview" class="hidden fade-in admin-only">
+            <!-- Bar Alat Pratonton (Disorok ketika dicetak) -->
+            <div class="no-print bg-white rounded-2xl border border-slate-200/80 shadow-sm p-3.5 mb-4 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900">Pratonton Surat Rasmi A4</p>
+                    <p id="preview-source-label" class="text-[11px] text-slate-500 truncate">Pratonton semasa dari borang</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-back-to-form"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                        Kembali ke Borang
+                    </button>
+                    <button type="button" id="btn-copy-preview"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                        Salin Teks
+                    </button>
+                    <button type="button" id="btn-print"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-xs font-semibold text-white shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kertas A4 Rasmi -->
+            <div class="a4-scroll-wrap">
+                <article class="a4-paper">
+                    <!-- Kepala Surat Rasmi dengan Logo ALFAQEH KiDZ -->
+                    <header class="flex items-center justify-between gap-4 pb-4 border-b-2 border-red-600 exact-color">
+                        <div class="shrink-0">
+                            <svg viewBox="0 0 560 116" class="h-12 w-auto" role="img" aria-label="Logo ALFAQEH KiDZ">
+                                <g transform="translate(280, 68) skewX(-8)">
+                                    <text x="0" y="0" text-anchor="middle" fill="#E31E24"
+                                        font-family="Inter, Arial Black, Arial, sans-serif"
+                                        font-weight="900" font-size="68" letter-spacing="1.5">ALFAQEH KiDZ</text>
+                                </g>
+                                <text x="280" y="102" text-anchor="middle" fill="#1E293B"
+                                    font-family="Inter, Arial, sans-serif"
+                                    font-weight="700" font-size="19.5" letter-spacing="4.2">GENERASI HEBAT PINTAR SOLEH</text>
+                            </svg>
+                        </div>
+                        <div class="text-right text-[11px] leading-snug text-slate-600">
+                            <p class="font-extrabold text-sm text-slate-900 tracking-wide">TADIKA ALFAQEH KIDZ</p>
+                            <p id="prev-lh-address" class="mt-0.5">-</p>
+                            <p id="prev-lh-contact" class="mt-0.5">-</p>
+                        </div>
+                    </header>
+
+                    <!-- Tarikh (tanpa No. Rujukan) -->
+                    <div class="flex justify-end mt-4 text-[12px] text-slate-700">
+                        <p><strong>Tarikh:</strong> <span id="prev-letter-date">-</span></p>
+                    </div>
+
+                    <!-- Tajuk Rasmi Surat -->
+                    <div class="text-center my-5">
+                        <h2 class="text-[15px] font-extrabold tracking-wide text-slate-900 underline underline-offset-4">
+                            SURAT AKUAN KEBENARAN PENGGUNAAN GAMBAR &amp; VIDEO ANAK
+                        </h2>
+                        <p class="text-[12px] font-bold text-slate-700 mt-1 tracking-wide">TADIKA ALFAQEH KIDZ</p>
+                    </div>
+
+                    <!-- Jadual Maklumat Ibu/Bapa/Penjaga & Anak -->
+                    <table class="w-full border-collapse text-[12px] mb-5">
+                        <tbody>
+                            <tr class="border border-slate-300">
+                                <th class="w-1/3 text-left font-semibold bg-slate-50 px-3 py-2 text-slate-700 border-r border-slate-300 exact-color">Nama Ibu/Bapa/Penjaga</th>
+                                <td id="prev-parent-name" class="px-3 py-2 font-medium text-slate-900">____________________________</td>
+                            </tr>
+                            <tr class="border border-slate-300">
+                                <th class="text-left font-semibold bg-slate-50 px-3 py-2 text-slate-700 border-r border-slate-300 exact-color">No. Kad Pengenalan</th>
+                                <td id="prev-parent-ic" class="px-3 py-2 font-medium text-slate-900">____________________________</td>
+                            </tr>
+                            <tr class="border border-slate-300">
+                                <th class="text-left font-semibold bg-slate-50 px-3 py-2 text-slate-700 border-r border-slate-300 exact-color">Nama Anak</th>
+                                <td id="prev-child-name" class="px-3 py-2 font-medium text-slate-900">____________________________</td>
+                            </tr>
+                            <tr class="border border-slate-300">
+                                <th class="text-left font-semibold bg-slate-50 px-3 py-2 text-slate-700 border-r border-slate-300 exact-color">Umur</th>
+                                <td id="prev-child-age" class="px-3 py-2 font-medium text-slate-900">____________________________</td>
+                            </tr>
+                            <tr class="border border-slate-300">
+                                <th class="text-left font-semibold bg-slate-50 px-3 py-2 text-slate-700 border-r border-slate-300 exact-color">Cawangan</th>
+                                <td id="prev-branch" class="px-3 py-2 font-medium text-slate-900">____________________________</td>
+                            </tr>
+                            <tr id="prev-parent-phone-row" class="border border-slate-300 hidden">
+                                <th class="text-left font-semibold bg-slate-50 px-3 py-2 text-slate-700 border-r border-slate-300 exact-color">No. Telefon</th>
+                                <td id="prev-parent-phone" class="px-3 py-2 font-medium text-slate-900">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Isi Kandungan Pengakuan (dinamik mengikut keputusan ibu bapa) -->
+                    <div id="prev-consent-body" class="text-[12px] leading-relaxed text-slate-800 space-y-3"></div>
+
+                    <!-- Bahagian Tandatangan Ibu/Bapa/Penjaga -->
+                    <div class="mt-7 grid grid-cols-2 gap-8 items-end text-[12px]">
+                        <div>
+                            <div class="h-20 flex items-end justify-start pb-1 border-b border-slate-400">
+                                <img id="prev-parent-sig-img" alt="Tandatangan Ibu/Bapa/Penjaga" class="hidden max-h-[72px] w-auto object-contain">
+                                <span id="prev-parent-sig-empty" class="text-[10px] text-slate-400 italic pb-1">(Tandatangan)</span>
+                            </div>
+                            <p class="mt-1.5 text-slate-700 font-semibold">Tandatangan</p>
+                        </div>
+                        <div class="space-y-1.5 pb-1">
+                            <p><strong>Nama Penuh:</strong> <span id="prev-signer-name">____________________________</span></p>
+                            <p><strong>Tarikh:</strong> <span id="prev-signer-date">____________________________</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Bahagian Pengesahan oleh Pihak Tadika (tanpa cop rasmi digital) -->
+                    <div class="mt-8 pt-5 border-t border-slate-300 text-[12px]">
+                        <p class="font-bold text-slate-900 mb-4">Pengesahan oleh Pihak Tadika</p>
+                        <div class="grid grid-cols-2 gap-8 items-end">
+                            <div>
+                                <div class="h-16 flex items-end justify-start pb-1 border-b border-slate-400">
+                                    <img id="prev-officer-sig-img" alt="Tandatangan Pihak Tadika" class="hidden max-h-[58px] w-auto object-contain">
+                                    <span id="prev-officer-sig-empty" class="text-[10px] text-slate-400 italic pb-1">(Tandatangan Penerima)</span>
+                                </div>
+                                <p class="mt-1.5 text-slate-600 text-[11px]">Tandatangan Pegawai / Guru Penerima</p>
+                            </div>
+                            <div class="space-y-1.5 pb-1">
+                                <p><strong>Diterima oleh:</strong> <span id="prev-officer-name">____________________________</span></p>
+                                <p><strong>Jawatan:</strong> <span id="prev-officer-role">____________________________</span></p>
+                                <p><strong>Tarikh:</strong> <span id="prev-officer-date">____________________________</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nota Kaki Surat Rasmi -->
+                    <footer class="mt-auto pt-6">
+                        <p class="text-[10.5px] italic text-slate-500 text-center border-t border-slate-200 pt-3">
+                            Surat ini boleh dicetak dan ditandatangani oleh ibu bapa sebelum dihantar ke pihak tadika sebagai rekod rasmi.
+                        </p>
+                    </footer>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notis jika cuba mencetak ketika bukan Admin -->
+    <div id="print-admin-only-notice">
+        <h2 style="font-size:18px;font-weight:700;margin-bottom:8px;">Akses Cetakan Terhad</h2>
+        <p>Cetakan Surat Rasmi A4 hanya dibenarkan untuk Admin Tadika Alfaqeh Kidz.</p>
+    </div>
+
+    <!-- ================= NOTIFIKASI TOAST ================= -->
+    <div id="toast-container" class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-5 z-50 flex flex-col gap-2 max-w-[92vw] sm:max-w-sm pointer-events-none"></div>
+
+    <!-- ================= MODAL PENGESAHAN TERSUAI ================= -->
+    <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-5 fade-in">
+            <h3 id="confirm-modal-title" class="text-base font-bold text-slate-900 mb-1.5">Sahkan Tindakan</h3>
+            <p id="confirm-modal-message" class="text-sm text-slate-600 leading-relaxed mb-5">Adakah anda pasti?</p>
+            <div class="flex items-center justify-end gap-2">
+                <button type="button" id="confirm-modal-cancel"
+                    class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                    Batal
+                </button>
+                <button type="button" id="confirm-modal-ok"
+                    class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">
+                    Ya, Teruskan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL LOG MASUK ADMIN ================= -->
+    <div id="admin-login-modal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+        <form id="admin-login-form" class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-5 sm:p-6 fade-in">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-900 text-white shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </span>
+                <div>
+                    <h3 id="admin-login-title" class="text-base font-bold text-slate-900">Log Masuk Admin</h3>
+                    <p class="text-xs text-slate-500">Akses Rekod &amp; Surat Rasmi A4</p>
+                </div>
+            </div>
+
+            <label for="admin-pin-input" class="block text-xs font-medium text-slate-700 mb-1.5">PIN / Kata Laluan Admin</label>
+            <div class="relative">
+                <input type="password" id="admin-pin-input" autocomplete="off" placeholder="Masukkan PIN Admin"
+                    class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white pl-3.5 pr-11 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none transition">
+                <button type="button" id="btn-toggle-pin-visibility" aria-label="Papar atau sembunyi PIN"
+                    class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <p id="admin-default-hint" class="hidden text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-2.5">
+                PIN lalai buat kali pertama: <strong>1234</strong>. Sila tukar selepas log masuk.
+            </p>
+            <p id="admin-login-error" class="hidden text-xs font-medium text-rose-600 mt-2"></p>
+
+            <div class="flex items-center justify-end gap-2 mt-5">
+                <button type="button" id="admin-login-cancel"
+                    class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                    Batal
+                </button>
+                <button type="submit" id="admin-login-submit"
+                    class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">
+                    Masuk Admin
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ================= MODAL TUKAR PIN ADMIN ================= -->
+    <div id="admin-change-pin-modal" class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="admin-change-pin-title">
+        <form id="admin-change-pin-form" class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-sm w-full p-5 sm:p-6 fade-in space-y-3">
+            <div>
+                <h3 id="admin-change-pin-title" class="text-base font-bold text-slate-900">Tukar PIN / Kata Laluan Admin</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Minimum 4 aksara disyorkan.</p>
+            </div>
+
+            <div>
+                <label for="current-pin-input" class="block text-xs font-medium text-slate-700 mb-1">PIN Semasa</label>
+                <input type="password" id="current-pin-input" autocomplete="off"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+            </div>
+            <div>
+                <label for="new-pin-input" class="block text-xs font-medium text-slate-700 mb-1">PIN Baharu</label>
+                <input type="password" id="new-pin-input" autocomplete="off"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+            </div>
+            <div>
+                <label for="confirm-pin-input" class="block text-xs font-medium text-slate-700 mb-1">Sahkan PIN Baharu</label>
+                <input type="password" id="confirm-pin-input" autocomplete="off"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:ring-2 focus:ring-brand-400/50 focus:border-brand-500 outline-none">
+            </div>
+
+            <p id="change-pin-error" class="hidden text-xs font-medium text-rose-600"></p>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" id="change-pin-cancel"
+                    class="px-4 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+                    Batal
+                </button>
+                <button type="submit"
+                    class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-xs sm:text-sm font-semibold text-white transition cursor-pointer">
+                    Simpan PIN Baharu
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ================= SKRIP LOGIK APLIKASI ================= -->
+    <script>
+        (function () {
+            'use strict';
+
+            // Kunci simpanan localStorage
+            const STORAGE_KEY_RECORDS = 'alfaqeh_kidz_consent_records_v2';
+            const STORAGE_KEY_SETTINGS = 'alfaqeh_kidz_letterhead_v2';
+            const STORAGE_KEY_ADMIN_PIN = 'alfaqeh_kidz_admin_pin_v1';
+            const STORAGE_KEY_GS_URL = 'alfaqeh_kidz_gs_webapp_url_v1';
+            const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbwUi0eNLp39XdQmqA8qfAWN097TKiS-f1kuKgkGDZ4rRTuh4f9DSFMMNlVI9f7lvj0b/exec';
+            const DEFAULT_ADMIN_PIN = '1234';
+            const PIN_SALT = 'alfaqeh_kidz_salt_2026:';
+
+            const DEFAULT_PLATFORMS = [
+                'Facebook',
+                'Instagram',
+                'TikTok',
+                'Laman web rasmi',
+                'Bahan promosi lain yang berkaitan'
+            ];
+
+            // Keadaan aplikasi dalam memori (fallback jika localStorage disekat)
+            let memoryRecords = [];
+            let memorySettings = { address: '', phone: '', email: '' };
+            let memoryGsUrl = DEFAULT_GS_URL;
+            let memoryAdminPinRecord = null;
+            let isAdmin = false;
+            let pendingAdminTab = null;
+            let failedPinAttempts = 0;
+            let pinLockoutUntil = 0;
+            let editingRecordId = null;
+            let currentPreviewRecord = null;
+            let parentPad = null;
+            let officerPad = null;
+            let confirmCallback = null;
+            let appInitialized = false;
+
+            /* -------------------------------------------------
+             * 1. UTILITI ASAS, STORAN, NOTIFIKASI & MODAL
+             * ------------------------------------------------- */
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+
+            function escapeHtml(text) {
+                return String(text == null ? '' : text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function generateId() {
+                if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+                    return window.crypto.randomUUID();
+                }
+                return 'rec_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+            }
+
+            function getTodayISO() {
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const day = String(now.getDate()).padStart(2, '0');
+                return `${year}-${month}-${day}`;
+            }
+
+            function formatDateMY(isoDate) {
+                if (!isoDate) return '-';
+                const parts = String(isoDate).split('-');
+                if (parts.length !== 3) return String(isoDate);
+                const months = [
+                    'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+                    'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+                ];
+                const year = parts[0];
+                const monthIdx = parseInt(parts[1], 10) - 1;
+                const day = parseInt(parts[2], 10);
+                if (isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11 || isNaN(day)) {
+                    return String(isoDate);
+                }
+                return `${day} ${months[monthIdx]} ${year}`;
+            }
+
+            function formatIC(rawValue) {
+                const digits = String(rawValue || '').replace(/\D/g, '').slice(0, 12);
+                if (digits.length > 8) {
+                    return `${digits.slice(0, 6)}-${digits.slice(6, 8)}-${digits.slice(8)}`;
+                }
+                if (digits.length > 6) {
+                    return `${digits.slice(0, 6)}-${digits.slice(6)}`;
+                }
+                return digits;
+            }
+
+            // Neutralisasi formula injection bagi fail CSV Excel
+            function csvSafeCell(value) {
+                let text = String(value == null ? '' : value);
+                if (/^[=+\-@\t\r]/.test(text)) {
+                    text = "'" + text;
+                }
+                return `"${text.replace(/"/g, '""')}"`;
+            }
+
+            function loadRecordsFromStorage() {
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY_RECORDS);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed)) {
+                            memoryRecords = parsed;
+                            return parsed;
+                        }
+                    }
+                } catch (err) {
+                    // Guna fallback memori jika storan pelayar disekat
+                }
+                return memoryRecords;
+            }
+
+            function saveRecordsToStorage(records) {
+                memoryRecords = Array.isArray(records) ? records : [];
+                try {
+                    window.localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(memoryRecords));
+                } catch (err) {
+                    showToast('Rekod disimpan dalam sesi semasa (storan pelayar terhad).', 'info');
+                }
+            }
+
+            function loadLetterheadSettings() {
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY_SETTINGS);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object') {
+                            memorySettings = {
+                                address: String(parsed.address || ''),
+                                phone: String(parsed.phone || ''),
+                                email: String(parsed.email || '')
+                            };
+                        }
+                    }
+                } catch (err) {
+                    // Abaikan jika localStorage disekat
+                }
+                const addrEl = $('lhAddress');
+                const phoneEl = $('lhPhone');
+                const emailEl = $('lhEmail');
+                if (addrEl) addrEl.value = memorySettings.address;
+                if (phoneEl) phoneEl.value = memorySettings.phone;
+                if (emailEl) emailEl.value = memorySettings.email;
+            }
+
+            function saveLetterheadSettings() {
+                const addrEl = $('lhAddress');
+                const phoneEl = $('lhPhone');
+                const emailEl = $('lhEmail');
+                memorySettings = {
+                    address: addrEl ? addrEl.value.trim() : memorySettings.address,
+                    phone: phoneEl ? phoneEl.value.trim() : memorySettings.phone,
+                    email: emailEl ? emailEl.value.trim() : memorySettings.email
+                };
+                try {
+                    window.localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(memorySettings));
+                } catch (err) {
+                    // Abaikan jika storan pelayar disekat
+                }
+            }
+
+            /* -------------------------------------------------
+             * 1A. INTEGRASI GOOGLE SHEETS (APPS SCRIPT WEB APP)
+             * ------------------------------------------------- */
+
+            function getGoogleSheetsUrl() {
+                const el = $('gsWebAppUrl');
+                if (el && el.value.trim()) {
+                    return el.value.trim();
+                }
+                return memoryGsUrl || '';
+            }
+
+            function updateGoogleSheetsBadge() {
+                const badge = $('gs-status-badge');
+                if (!badge) return;
+                const url = getGoogleSheetsUrl();
+                if (url && /^https:\/\/script\.google\.com\/macros\/s\//.test(url)) {
+                    badge.textContent = 'Sedia Disambung';
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700';
+                } else if (url) {
+                    badge.textContent = 'Semak URL';
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700';
+                } else {
+                    badge.textContent = 'Belum disambung';
+                    badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200/80 text-slate-600';
+                }
+            }
+
+            function loadGoogleSheetsUrl() {
+                try {
+                    const saved = window.localStorage.getItem(STORAGE_KEY_GS_URL);
+                    memoryGsUrl = saved ? String(saved).trim() : DEFAULT_GS_URL;
+                } catch (err) {
+                    memoryGsUrl = DEFAULT_GS_URL;
+                }
+                const el = $('gsWebAppUrl');
+                if (el) el.value = memoryGsUrl;
+                updateGoogleSheetsBadge();
+            }
+
+            function saveGoogleSheetsUrl() {
+                const el = $('gsWebAppUrl');
+                memoryGsUrl = el ? el.value.trim() : memoryGsUrl;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY_GS_URL, memoryGsUrl);
+                } catch (err) {
+                    // Abaikan jika storan pelayar disekat
+                }
+                updateGoogleSheetsBadge();
+            }
+
+            async function sendRecordToGoogleSheets(record, silent) {
+                const url = getGoogleSheetsUrl();
+                if (!url) return false;
+                try {
+                    await fetch(url, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'upsert',
+                            record: record
+                        })
+                    });
+                    if (!silent) {
+                        showToast('Rekod dihantar ke Google Sheets.', 'success');
+                    }
+                    return true;
+                } catch (err) {
+                    if (!silent) {
+                        showToast('Gagal menghantar ke Google Sheets. Rekod masih selamat dalam pelayar.', 'error');
+                    }
+                    return false;
+                }
+            }
+
+            async function pullRecordsFromGoogleSheets() {
+                if (!isAdmin) {
+                    openAdminLoginModal('records');
+                    return;
+                }
+                const url = getGoogleSheetsUrl();
+                if (!url) {
+                    showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+                    const el = $('gsWebAppUrl');
+                    if (el) el.focus();
+                    return;
+                }
+
+                showToast('Menarik rekod daripada Google Sheets...', 'info');
+                try {
+                    const sep = url.includes('?') ? '&' : '?';
+                    const res = await fetch(`${url}${sep}action=list&t=${Date.now()}`, {
+                        method: 'GET'
+                    });
+                    const data = await res.json();
+                    if (!data || !Array.isArray(data.records)) {
+                        showToast('Format data Google Sheets tidak sah.', 'error');
+                        return;
+                    }
+                    saveRecordsToStorage(data.records);
+                    renderRecords();
+                    showToast(`Berjaya menarik ${data.records.length} rekod dari Google Sheets.`, 'success');
+                } catch (err) {
+                    showToast('Tidak dapat membaca data dari Google Sheets. Pastikan Web App ditetapkan kepada "Anyone".', 'error');
+                }
+            }
+
+            async function pushAllRecordsToGoogleSheets() {
+                if (!isAdmin) {
+                    openAdminLoginModal('records');
+                    return;
+                }
+                const url = getGoogleSheetsUrl();
+                if (!url) {
+                    showToast('Sila masukkan URL Web App Google Apps Script terlebih dahulu.', 'error');
+                    const el = $('gsWebAppUrl');
+                    if (el) el.focus();
+                    return;
+                }
+                const records = loadRecordsFromStorage();
+                if (records.length === 0) {
+                    showToast('Tiada rekod tempatan untuk dihantar.', 'info');
+                    return;
+                }
+
+                showToast(`Menghantar ${records.length} rekod ke Google Sheets...`, 'info');
+                try {
+                    await fetch(url, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            action: 'bulk_upsert',
+                            records: records
+                        })
+                    });
+                    showToast(`${records.length} rekod berjaya dihantar ke Google Sheets.`, 'success');
+                } catch (err) {
+                    showToast('Gagal menghantar semua rekod ke Google Sheets.', 'error');
+                }
+            }
+
+            function showToast(message, type) {
+                const container = $('toast-container');
+                if (!container) return;
+
+                const tone = type || 'info';
+                const styles = {
+                    success: 'bg-emerald-700 text-white border-emerald-800',
+                    error: 'bg-rose-700 text-white border-rose-800',
+                    info: 'bg-slate-900 text-white border-slate-800'
+                };
+
+                const toast = document.createElement('div');
+                toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-medium fade-in ${styles[tone] || styles.info}`;
+                toast.textContent = message;
+                container.appendChild(toast);
+
+                window.setTimeout(() => {
+                    toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateY(6px)';
+                    window.setTimeout(() => toast.remove(), 260);
+                }, 3200);
+            }
+
+            function openConfirmModal(title, message, onConfirm, okLabel) {
+                const modal = $('confirm-modal');
+                const titleEl = $('confirm-modal-title');
+                const msgEl = $('confirm-modal-message');
+                const okBtn = $('confirm-modal-ok');
+                if (!modal || !titleEl || !msgEl || !okBtn) return;
+
+                titleEl.textContent = title || 'Sahkan Tindakan';
+                msgEl.textContent = message || 'Adakah anda pasti?';
+                okBtn.textContent = okLabel || 'Ya, Teruskan';
+                confirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+                modal.classList.remove('hidden');
+            }
+
+            function closeConfirmModal() {
+                const modal = $('confirm-modal');
+                if (modal) modal.classList.add('hidden');
+                confirmCallback = null;
+            }
+
+            /* -------------------------------------------------
+             * 1B. KAWALAN AKSES ADMIN (Rekod & Surat A4 Sahaja)
+             * ------------------------------------------------- */
+
+            async function computePinHash(pin, preferredScheme) {
+                const input = PIN_SALT + String(pin || '');
+                const useSha256 = preferredScheme !== 'fb'
+                    && window.crypto
+                    && window.crypto.subtle
+                    && typeof TextEncoder !== 'undefined';
+
+                if (useSha256) {
+                    try {
+                        const encoded = new TextEncoder().encode(input);
+                        const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+                        const hex = Array.from(new Uint8Array(digest))
+                            .map(b => b.toString(16).padStart(2, '0'))
+                            .join('');
+                        return { scheme: 'sha256', hash: hex };
+                    } catch (err) {
+                        // Teruskan ke fallback jika crypto.subtle gagal
+                    }
+                }
+
+                // Fallback deterministik bagi konteks bukan HTTPS
+                let h1 = 0xdeadbeef ^ input.length;
+                let h2 = 0x41c6ce57 ^ input.length;
+                for (let i = 0; i < input.length; i++) {
+                    const ch = input.charCodeAt(i);
+                    h1 = Math.imul(h1 ^ ch, 2654435761);
+                    h2 = Math.imul(h2 ^ ch, 1597334677);
+                }
+                h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+                h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+                return {
+                    scheme: 'fb',
+                    hash: (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0')
+                };
+            }
+
+            function getStoredPinRecord() {
+                if (memoryAdminPinRecord) return memoryAdminPinRecord;
+                try {
+                    const raw = window.localStorage.getItem(STORAGE_KEY_ADMIN_PIN);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (parsed && parsed.hash && parsed.scheme) {
+                            memoryAdminPinRecord = parsed;
+                            return parsed;
+                        }
+                    }
+                } catch (err) {
+                    // Abaikan jika localStorage disekat
+                }
+                return null;
+            }
+
+            function saveAdminPinRecord(record) {
+                memoryAdminPinRecord = record;
+                try {
+                    window.localStorage.setItem(STORAGE_KEY_ADMIN_PIN, JSON.stringify(record));
+                } catch (err) {
+                    showToast('PIN baharu disimpan untuk sesi ini sahaja (storan pelayar terhad).', 'info');
+                }
+            }
+
+            async function verifyAdminPin(enteredPin) {
+                const pin = String(enteredPin || '');
+                if (!pin) return false;
+                const stored = getStoredPinRecord();
+                if (!stored) {
+                    return pin === DEFAULT_ADMIN_PIN;
+                }
+                const computed = await computePinHash(pin, stored.scheme);
+                return computed.scheme === stored.scheme && computed.hash === stored.hash;
+            }
+
+            function updateAdminUI() {
+                document.body.classList.toggle('admin-mode', isAdmin);
+
+                const saveBtn = $('btn-save-record');
+                const saveLabel = $('btn-save-record-label');
+                if (saveBtn && saveLabel) {
+                    if (isAdmin) {
+                        saveBtn.className = 'inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-brand-200 bg-brand-50 text-sm font-semibold text-brand-700 hover:bg-brand-100 transition cursor-pointer';
+                        saveLabel.textContent = 'Simpan Rekod';
+                    } else {
+                        saveBtn.className = 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-500 text-sm font-semibold text-white shadow-md shadow-brand-500/25 hover:bg-brand-600 transition cursor-pointer';
+                        saveLabel.textContent = 'Hantar Borang';
+                    }
+                }
+
+                if (isAdmin) {
+                    const successCard = $('parent-submit-success');
+                    const formCard = $('form-card');
+                    if (successCard) successCard.classList.add('hidden');
+                    if (formCard) formCard.classList.remove('hidden');
+                } else {
+                    clearSensitiveAdminDOM();
+                }
+
+                ['records', 'preview'].forEach(tabKey => {
+                    const btn = $(`tab-${tabKey}`);
+                    if (!btn) return;
+                    if (isAdmin) {
+                        btn.setAttribute('title', tabKey === 'records' ? 'Lihat Rekod Pengurusan' : 'Lihat Surat A4');
+                    } else {
+                        btn.setAttribute('title', 'Hanya untuk Admin');
+                    }
+                });
+            }
+
+            function clearSensitiveAdminDOM() {
+                const listEl = $('records-list');
+                if (listEl) listEl.innerHTML = '';
+
+                ['records-badge', 'stat-total', 'stat-agree', 'stat-decline'].forEach(id => {
+                    const el = $(id);
+                    if (el) el.textContent = '0';
+                });
+
+                [
+                    'prev-parent-name', 'prev-parent-ic', 'prev-child-name',
+                    'prev-child-age', 'prev-branch', 'prev-parent-phone',
+                    'prev-signer-name', 'prev-signer-date',
+                    'prev-officer-name', 'prev-officer-role', 'prev-officer-date'
+                ].forEach(id => {
+                    const el = $(id);
+                    if (el) el.textContent = '____________________________';
+                });
+
+                const prevBody = $('prev-consent-body');
+                if (prevBody) prevBody.innerHTML = '';
+
+                const pImg = $('prev-parent-sig-img');
+                const pEmpty = $('prev-parent-sig-empty');
+                if (pImg) {
+                    pImg.removeAttribute('src');
+                    pImg.classList.add('hidden');
+                }
+                if (pEmpty) pEmpty.classList.remove('hidden');
+
+                const oImg = $('prev-officer-sig-img');
+                const oEmpty = $('prev-officer-sig-empty');
+                if (oImg) {
+                    oImg.removeAttribute('src');
+                    oImg.classList.add('hidden');
+                }
+                if (oEmpty) oEmpty.classList.remove('hidden');
+
+                const officeDetails = $('office-details');
+                if (officeDetails) officeDetails.open = false;
+            }
+
+            function openAdminLoginModal(targetTab) {
+                if (isAdmin) {
+                    if (targetTab) switchTab(targetTab);
+                    return;
+                }
+                pendingAdminTab = targetTab || null;
+                const modal = $('admin-login-modal');
+                const input = $('admin-pin-input');
+                const errEl = $('admin-login-error');
+                const hintEl = $('admin-default-hint');
+                if (!modal || !input) return;
+
+                input.value = '';
+                input.type = 'password';
+                if (errEl) {
+                    errEl.textContent = '';
+                    errEl.classList.add('hidden');
+                }
+                if (hintEl) {
+                    hintEl.classList.toggle('hidden', Boolean(getStoredPinRecord()));
+                }
+                modal.classList.remove('hidden');
+                window.setTimeout(() => input.focus(), 60);
+            }
+
+            function closeAdminLoginModal() {
+                const modal = $('admin-login-modal');
+                if (modal) modal.classList.add('hidden');
+                pendingAdminTab = null;
+            }
+
+            async function handleAdminLoginSubmit(event) {
+                event.preventDefault();
+                const errEl = $('admin-login-error');
+                const input = $('admin-pin-input');
+                const now = Date.now();
+
+                if (now < pinLockoutUntil) {
+                    const secs = Math.ceil((pinLockoutUntil - now) / 1000);
+                    if (errEl) {
+                        errEl.textContent = `Terlalu banyak percubaan gagal. Sila tunggu ${secs} saat.`;
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const entered = input ? input.value.trim() : '';
+                if (!entered) {
+                    if (errEl) {
+                        errEl.textContent = 'Sila masukkan PIN Admin.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const ok = await verifyAdminPin(entered);
+                if (!ok) {
+                    failedPinAttempts++;
+                    if (errEl) {
+                        if (failedPinAttempts >= 5) {
+                            pinLockoutUntil = Date.now() + 15000;
+                            failedPinAttempts = 0;
+                            errEl.textContent = '5 percubaan gagal. Sila tunggu 15 saat sebelum mencuba lagi.';
+                        } else {
+                            errEl.textContent = 'PIN Admin tidak sah. Sila cuba semula.';
+                        }
+                        errEl.classList.remove('hidden');
+                    }
+                    if (input) input.select();
+                    return;
+                }
+
+                failedPinAttempts = 0;
+                pinLockoutUntil = 0;
+                isAdmin = true;
+                const nextTab = pendingAdminTab || 'records';
+                closeAdminLoginModal();
+                updateAdminUI();
+                renderRecords();
+                updatePreview();
+                switchTab(nextTab);
+                showToast('Berjaya log masuk sebagai Admin.', 'success');
+            }
+
+            function logoutAdmin() {
+                isAdmin = false;
+                pendingAdminTab = null;
+                currentPreviewRecord = null;
+                editingRecordId = null;
+                setEditingBanner('');
+                clearFormFieldsSilently();
+                updateAdminUI();
+                switchTab('form');
+                showToast('Anda telah log keluar daripada Mod Admin.', 'info');
+            }
+
+            function openChangePinModal() {
+                if (!isAdmin) {
+                    openAdminLoginModal(null);
+                    return;
+                }
+                const modal = $('admin-change-pin-modal');
+                const errEl = $('change-pin-error');
+                ['current-pin-input', 'new-pin-input', 'confirm-pin-input'].forEach(id => {
+                    const el = $(id);
+                    if (el) el.value = '';
+                });
+                if (errEl) {
+                    errEl.textContent = '';
+                    errEl.classList.add('hidden');
+                }
+                if (modal) modal.classList.remove('hidden');
+                window.setTimeout(() => {
+                    const cur = $('current-pin-input');
+                    if (cur) cur.focus();
+                }, 60);
+            }
+
+            function closeChangePinModal() {
+                const modal = $('admin-change-pin-modal');
+                if (modal) modal.classList.add('hidden');
+            }
+
+            async function handleChangePinSubmit(event) {
+                event.preventDefault();
+                const errEl = $('change-pin-error');
+                const currentEl = $('current-pin-input');
+                const newEl = $('new-pin-input');
+                const confirmEl = $('confirm-pin-input');
+                const currentPin = currentEl ? currentEl.value.trim() : '';
+                const newPin = newEl ? newEl.value.trim() : '';
+                const confirmPin = confirmEl ? confirmEl.value.trim() : '';
+
+                const validCurrent = await verifyAdminPin(currentPin);
+                if (!validCurrent) {
+                    if (errEl) {
+                        errEl.textContent = 'PIN semasa tidak tepat.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (newPin.length < 4) {
+                    if (errEl) {
+                        errEl.textContent = 'PIN baharu mestilah sekurang-kurangnya 4 aksara.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+                if (newPin !== confirmPin) {
+                    if (errEl) {
+                        errEl.textContent = 'Pengesahan PIN baharu tidak sepadan.';
+                        errEl.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const newRecord = await computePinHash(newPin);
+                saveAdminPinRecord(newRecord);
+                closeChangePinModal();
+                showToast('PIN Admin berjaya dikemas kini.', 'success');
+            }
+
+            /* -------------------------------------------------
+             * 2. KELAS KANVAS TANDATANGAN DIGITAL (POINTER & RESIZE STABIL)
+             * ------------------------------------------------- */
+
+            class SignaturePad {
+                constructor(canvasId, onChange) {
+                    this.canvas = $(canvasId);
+                    this.ctx = this.canvas ? this.canvas.getContext('2d') : null;
+                    this.onChange = typeof onChange === 'function' ? onChange : null;
+                    this.drawing = false;
+                    this.activePointerId = null;
+                    this.strokes = []; // Simpan koordinat ternormalisasi (0..1) supaya tidak hilang bila resize
+                    this.loadedDataUrl = '';
+                    this.logicalWidth = 0;
+                    this.logicalHeight = 0;
+
+                    if (this.canvas && this.ctx) {
+                        this.bindEvents();
+                        this.resize();
+                    }
+                }
+
+                bindEvents() {
+                    this.canvas.addEventListener('pointerdown', (e) => {
+                        if (e.button !== 0 && e.pointerType === 'mouse') return;
+                        this.resize();
+                        if (!this.logicalWidth || !this.logicalHeight) return;
+
+                        this.drawing = true;
+                        this.activePointerId = e.pointerId;
+                        try {
+                            this.canvas.setPointerCapture(e.pointerId);
+                        } catch (err) {
+                            // Abaikan jika browser tidak menyokong setPointerCapture
+                        }
+                        const pt = this.getNormalizedPoint(e);
+                        this.strokes.push([pt]);
+                        this.redraw();
+                    });
+
+                    this.canvas.addEventListener('pointermove', (e) => {
+                        if (!this.drawing || e.pointerId !== this.activePointerId) return;
+                        const pt = this.getNormalizedPoint(e);
+                        const current = this.strokes[this.strokes.length - 1];
+                        if (current) {
+                            current.push(pt);
+                            this.redraw();
+                        }
+                    });
+
+                    const endStroke = (e) => {
+                        if (!this.drawing || (e.pointerId !== undefined && e.pointerId !== this.activePointerId)) return;
+                        this.drawing = false;
+                        this.activePointerId = null;
+                        if (this.onChange) this.onChange();
+                    };
+
+                    this.canvas.addEventListener('pointerup', endStroke);
+                    this.canvas.addEventListener('pointercancel', endStroke);
+                }
+
+                getNormalizedPoint(e) {
+                    const rect = this.canvas.getBoundingClientRect();
+                    const x = rect.width ? (e.clientX - rect.left) / rect.width : 0;
+                    const y = rect.height ? (e.clientY - rect.top) / rect.height : 0;
+                    return {
+                        x: Math.max(0, Math.min(1, x)),
+                        y: Math.max(0, Math.min(1, y))
+                    };
+                }
+
+                resize() {
+                    if (!this.canvas || !this.ctx) return;
+                    const rect = this.canvas.getBoundingClientRect();
+                    if (rect.width < 10 || rect.height < 10) return;
+
+                    const dpr = Math.max(1, window.devicePixelRatio || 1);
+                    const nextW = Math.round(rect.width * dpr);
+                    const nextH = Math.round(rect.height * dpr);
+
+                    if (this.canvas.width !== nextW || this.canvas.height !== nextH) {
+                        this.canvas.width = nextW;
+                        this.canvas.height = nextH;
+                        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                        this.logicalWidth = rect.width;
+                        this.logicalHeight = rect.height;
+                        this.redraw();
+                    }
+                }
+
+                redraw() {
+                    if (!this.ctx || !this.logicalWidth || !this.logicalHeight) return;
+                    const ctx = this.ctx;
+                    ctx.clearRect(0, 0, this.logicalWidth, this.logicalHeight);
+
+                    const drawStrokes = () => {
+                        ctx.save();
+                        ctx.strokeStyle = '#0f172a';
+                        ctx.fillStyle = '#0f172a';
+                        ctx.lineWidth = 2.4;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+
+                        this.strokes.forEach(stroke => {
+                            if (!stroke || stroke.length === 0) return;
+                            if (stroke.length === 1) {
+                                const px = stroke[0].x * this.logicalWidth;
+                                const py = stroke[0].y * this.logicalHeight;
+                                ctx.beginPath();
+                                ctx.arc(px, py, 1.3, 0, Math.PI * 2);
+                                ctx.fill();
+                                return;
+                            }
+                            ctx.beginPath();
+                            ctx.moveTo(stroke[0].x * this.logicalWidth, stroke[0].y * this.logicalHeight);
+                            for (let i = 1; i < stroke.length; i++) {
+                                ctx.lineTo(stroke[i].x * this.logicalWidth, stroke[i].y * this.logicalHeight);
+                            }
+                            ctx.stroke();
+                        });
+                        ctx.restore();
+                    };
+
+                    if (this.loadedDataUrl) {
+                        const img = new Image();
+                        img.onload = () => {
+                            if (!this.ctx || !this.logicalWidth || !this.logicalHeight) return;
+                            this.ctx.clearRect(0, 0, this.logicalWidth, this.logicalHeight);
+                            this.ctx.drawImage(img, 0, 0, this.logicalWidth, this.logicalHeight);
+                            drawStrokes();
+                        };
+                        img.src = this.loadedDataUrl;
+                    } else {
+                        drawStrokes();
+                    }
+                }
+
+                isEmpty() {
+                    return this.strokes.length === 0 && !this.loadedDataUrl;
+                }
+
+                clear() {
+                    this.strokes = [];
+                    this.loadedDataUrl = '';
+                    if (this.ctx && this.logicalWidth && this.logicalHeight) {
+                        this.ctx.clearRect(0, 0, this.logicalWidth, this.logicalHeight);
+                    }
+                    if (this.onChange) this.onChange();
+                }
+
+                loadFromDataUrl(dataUrl) {
+                    this.strokes = [];
+                    this.loadedDataUrl = typeof dataUrl === 'string' && dataUrl.startsWith('data:image/') ? dataUrl : '';
+                    this.resize();
+                    this.redraw();
+                }
+
+                getDataUrl() {
+                    if (this.isEmpty()) return '';
+                    // Jika hanya ada imej lama yang dimuatkan tanpa strok baharu, pulangkan terus
+                    if (this.strokes.length === 0 && this.loadedDataUrl) {
+                        return this.loadedDataUrl;
+                    }
+                    // Render ke kanvas luar skrin supaya sentiasa jelas walaupun tab tersembunyi
+                    const exportW = 600;
+                    const exportH = 210;
+                    const off = document.createElement('canvas');
+                    off.width = exportW;
+                    off.height = exportH;
+                    const octx = off.getContext('2d');
+                    if (!octx) return this.loadedDataUrl || '';
+
+                    // Jika terdapat strok baharu di atas imej sedia ada, guna kanvas kelihatan jika bersaiz sah
+                    if (this.loadedDataUrl && this.canvas && this.canvas.width > 0 && this.canvas.height > 0) {
+                        try {
+                            return this.canvas.toDataURL('image/png');
+                        } catch (err) {
+                            // Teruskan render strok baharu sahaja sebagai fallback
+                        }
+                    }
+
+                    octx.strokeStyle = '#0f172a';
+                    octx.fillStyle = '#0f172a';
+                    octx.lineWidth = 3.2;
+                    octx.lineCap = 'round';
+                    octx.lineJoin = 'round';
+
+                    this.strokes.forEach(stroke => {
+                        if (!stroke || stroke.length === 0) return;
+                        if (stroke.length === 1) {
+                            octx.beginPath();
+                            octx.arc(stroke[0].x * exportW, stroke[0].y * exportH, 1.8, 0, Math.PI * 2);
+                            octx.fill();
+                            return;
+                        }
+                        octx.beginPath();
+                        octx.moveTo(stroke[0].x * exportW, stroke[0].y * exportH);
+                        for (let i = 1; i < stroke.length; i++) {
+                            octx.lineTo(stroke[i].x * exportW, stroke[i].y * exportH);
+                        }
+                        octx.stroke();
+                    });
+
+                    try {
+                        return off.toDataURL('image/png');
+                    } catch (err) {
+                        return '';
+                    }
+                }
+
+                toDataURL() {
+                    return this.getDataUrl();
+                }
+            }
+
+            /* -------------------------------------------------
+             * 3. KAWALAN KEADAAN BORANG & AYAT KEBENARAN DINAMIK
+             * ------------------------------------------------- */
+
+            function getSelectedStatus() {
+                const checked = document.querySelector('input[name="consentStatus"]:checked');
+                return checked ? checked.value : '';
+            }
+
+            function getSelectedPlatforms() {
+                return Array.from(document.querySelectorAll('input[name="platform"]:checked'))
+                    .map(cb => cb.value);
+            }
+
+            function syncConsentVisibility() {
+                const status = getSelectedStatus();
+                const agreeBox = $('consent-agree-box');
+                const declineBox = $('consent-decline-box');
+                const promptHint = $('consent-prompt-hint');
+                const cardAgree = $('card-agree');
+                const cardDecline = $('card-decline');
+                const agreeText = $('parentAgreeText');
+
+                if (agreeBox) agreeBox.classList.toggle('hidden', status !== 'SETUJU');
+                if (declineBox) declineBox.classList.toggle('hidden', status !== 'TIDAK SETUJU');
+                if (promptHint) promptHint.classList.toggle('hidden', status !== '');
+
+                if (cardAgree) {
+                    cardAgree.className = status === 'SETUJU'
+                        ? 'flex items-start gap-3 p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/50 cursor-pointer transition select-none'
+                        : 'flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-300 cursor-pointer transition select-none';
+                }
+                if (cardDecline) {
+                    cardDecline.className = status === 'TIDAK SETUJU'
+                        ? 'flex items-start gap-3 p-4 rounded-2xl border-2 border-rose-500 bg-rose-50/50 cursor-pointer transition select-none'
+                        : 'flex items-start gap-3 p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-300 cursor-pointer transition select-none';
+                }
+                if (agreeText) {
+                    if (status === 'SETUJU') {
+                        agreeText.textContent = 'Dengan ini, saya mengesahkan dan bersetuju dengan syarat-syarat kebenaran yang dinyatakan di atas selaku ibu/bapa/penjaga.';
+                    } else if (status === 'TIDAK SETUJU') {
+                        agreeText.textContent = 'Saya mengesahkan bahawa saya tidak memberi kebenaran penggunaan gambar dan video anak saya untuk tujuan promosi umum.';
+                    } else {
+                        agreeText.textContent = 'Saya mengesahkan maklumat yang diberikan adalah benar dan ini merupakan keputusan rasmi saya selaku ibu/bapa/penjaga.';
+                    }
+                }
+            }
+
+            function getChildAgeDisplay(record) {
+                if (!record) return '';
+                return String(record.childAge || record.childClass || '').trim();
+            }
+
+            function getFormDataObject() {
+                const status = getSelectedStatus();
+                const signerDateEl = $('signerDate');
+                const parentNameEl = $('parentName');
+                const parentICEl = $('parentIC');
+                const childNameEl = $('childName');
+                const childAgeEl = $('childAge');
+                const branchEl = $('branch');
+                const parentPhoneEl = $('parentPhone');
+                const officerNameEl = $('officerName');
+                const officerRoleEl = $('officerRole');
+                const officerDateEl = $('officerDate');
+
+                return {
+                    id: editingRecordId || '',
+                    letterDate: signerDateEl ? signerDateEl.value : '',
+                    signerDate: signerDateEl ? signerDateEl.value : '',
+                    parentName: parentNameEl ? parentNameEl.value.trim() : '',
+                    parentIC: parentICEl ? parentICEl.value.trim() : '',
+                    childName: childNameEl ? childNameEl.value.trim() : '',
+                    childAge: childAgeEl ? childAgeEl.value : '',
+                    branch: branchEl ? branchEl.value : '',
+                    parentPhone: parentPhoneEl ? parentPhoneEl.value.trim() : '',
+                    status: status,
+                    platforms: status === 'SETUJU' ? getSelectedPlatforms() : [],
+                    parentSignature: parentPad ? parentPad.getDataUrl() : '',
+                    officerName: officerNameEl ? officerNameEl.value.trim() : '',
+                    officerRole: officerRoleEl ? officerRoleEl.value.trim() : '',
+                    officerDate: officerDateEl ? officerDateEl.value : '',
+                    officerSignature: officerPad ? officerPad.getDataUrl() : ''
+                };
+            }
+
+            function getCurrentPreviewData() {
+                return currentPreviewRecord ? currentPreviewRecord : getFormDataObject();
+            }
+
+            function setEditingBanner(childName) {
+                const indicator = $('editing-indicator');
+                const label = $('editing-child-name');
+                if (!indicator || !label) return;
+                if (childName && isAdmin) {
+                    label.textContent = childName;
+                    indicator.classList.remove('hidden');
+                } else {
+                    label.textContent = '-';
+                    indicator.classList.add('hidden');
+                }
+            }
+
+            function clearFormFieldsSilently() {
+                ['parentName', 'parentIC', 'childName', 'childAge', 'branch', 'parentPhone', 'officerName', 'officerRole', 'officerDate']
+                    .forEach(id => {
+                        const el = $(id);
+                        if (el) el.value = '';
+                    });
+
+                const ageSelect = $('childAge');
+                if (ageSelect) {
+                    ageSelect.querySelectorAll('option[data-legacy="true"]').forEach(opt => opt.remove());
+                }
+
+                document.querySelectorAll('input[name="consentStatus"]').forEach(r => {
+                    r.checked = false;
+                });
+                document.querySelectorAll('input[name="platform"]').forEach(cb => {
+                    cb.checked = true;
+                });
+
+                const agreeCheck = $('parentAgreeCheck');
+                if (agreeCheck) agreeCheck.checked = false;
+
+                const signerDateEl = $('signerDate');
+                if (signerDateEl) signerDateEl.value = getTodayISO();
+
+                if (parentPad) parentPad.clear();
+                if (officerPad) officerPad.clear();
+
+                const signerDisplay = $('signerNameDisplay');
+                if (signerDisplay) signerDisplay.textContent = '-';
+
+                syncConsentVisibility();
+            }
+
+            /* -------------------------------------------------
+             * 4. PRATONTON SURAT A4 & TEKS BIASA
+             * ------------------------------------------------- */
+
+            function buildConsentBodyHTML(data) {
+                const status = data.status;
+                if (status === 'TIDAK SETUJU') {
+                    return `
+                        <p>
+                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, <strong>tidak memberi kebenaran</strong> kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi atau perkongsian di platform media sosial rasmi serta bahan pemasaran umum.
+                        </p>
+                        <p>
+                            Sekiranya pada bila-bila masa saya ingin mengemas kini keputusan kebenaran ini, saya akan memaklumkan secara bertulis kepada pihak pengurusan tadika.
+                        </p>
+                        <p>
+                            Dengan ini, saya mengesahkan keputusan saya seperti yang dinyatakan dalam surat ini.
+                        </p>
+                    `;
+                }
+
+                if (status === 'SETUJU') {
+                    const platforms = Array.isArray(data.platforms) && data.platforms.length > 0
+                        ? data.platforms
+                        : DEFAULT_PLATFORMS;
+                    const listItems = platforms.map(p => `<li>${escapeHtml(p)}</li>`).join('');
+                    return `
+                        <p>
+                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi seperti:
+                        </p>
+                        <ul class="list-disc pl-7 space-y-0.5 my-2">
+                            ${listItems}
+                        </ul>
+                        <p>
+                            Saya memahami bahawa gambar dan video ini mungkin digunakan dalam bahan pemasaran dan promosi bagi memperkenalkan aktiviti serta program Tadika Alfaqeh Kidz kepada umum. Saya juga mengesahkan bahawa saya tidak akan menuntut sebarang bayaran, pampasan, atau royalti atas penggunaan gambar dan video tersebut.
+                        </p>
+                        <p>
+                            Saya bersetuju bahawa pihak tadika akan menggunakan bahan ini secara profesional dan bertanggungjawab tanpa mengaibkan mana-mana pihak. Sekiranya pada bila-bila masa saya ingin menarik balik kebenaran ini, saya akan memaklumkan secara bertulis kepada pihak pengurusan tadika.
+                        </p>
+                        <p>
+                            Dengan ini, saya mengesahkan dan bersetuju dengan syarat-syarat yang dinyatakan dalam surat ini.
+                        </p>
+                    `;
+                }
+
+                return `
+                    <p class="italic text-slate-500">
+                        (Belum membuat pilihan kebenaran — sila pilih Memberi Kebenaran atau Tidak Memberi Kebenaran pada borang.)
+                    </p>
+                `;
+            }
+
+            function updatePreview() {
+                // Segerakkan nama penandatangan di borang untuk semua pengguna
+                const parentNameEl = $('parentName');
+                const signerDisplay = $('signerNameDisplay');
+                if (signerDisplay) {
+                    signerDisplay.textContent = (parentNameEl && parentNameEl.value.trim()) ? parentNameEl.value.trim() : '-';
+                }
+
+                // Jangan isi data Surat A4 jika bukan Admin
+                if (!isAdmin) return;
+
+                const data = getCurrentPreviewData();
+
+                const sourceLabel = $('preview-source-label');
+                if (sourceLabel) {
+                    sourceLabel.textContent = currentPreviewRecord
+                        ? `Memaparkan rekod tersimpan: ${currentPreviewRecord.childName || '-'}`
+                        : 'Pratonton semasa dari borang';
+                }
+
+                // Kepala surat tadika
+                const addr = ($('lhAddress') && $('lhAddress').value.trim()) || memorySettings.address || '';
+                const phone = ($('lhPhone') && $('lhPhone').value.trim()) || memorySettings.phone || '';
+                const email = ($('lhEmail') && $('lhEmail').value.trim()) || memorySettings.email || '';
+
+                const prevAddr = $('prev-lh-address');
+                if (prevAddr) prevAddr.textContent = addr || '';
+
+                const contactParts = [];
+                if (phone) contactParts.push(`Tel: ${phone}`);
+                if (email) contactParts.push(`E-mel: ${email}`);
+                const prevContact = $('prev-lh-contact');
+                if (prevContact) prevContact.textContent = contactParts.join(' | ');
+
+                // Tarikh surat (tanpa No. Rujukan)
+                const prevLetterDate = $('prev-letter-date');
+                if (prevLetterDate) {
+                    prevLetterDate.textContent = data.letterDate ? formatDateMY(data.letterDate) : '____________________';
+                }
+
+                // Maklumat jadual
+                const line = '____________________________';
+                const setText = (id, val) => {
+                    const el = $(id);
+                    if (el) el.textContent = val || line;
+                };
+
+                setText('prev-parent-name', data.parentName);
+                setText('prev-parent-ic', data.parentIC);
+                setText('prev-child-name', data.childName);
+                setText('prev-child-age', getChildAgeDisplay(data));
+                setText('prev-branch', data.branch);
+
+                const phoneRow = $('prev-parent-phone-row');
+                const phoneCell = $('prev-parent-phone');
+                if (phoneRow && phoneCell) {
+                    if (data.parentPhone) {
+                        phoneCell.textContent = data.parentPhone;
+                        phoneRow.classList.remove('hidden');
+                    } else {
+                        phoneRow.classList.add('hidden');
+                    }
+                }
+
+                // Kandungan akuan kebenaran
+                const prevBody = $('prev-consent-body');
+                if (prevBody) {
+                    prevBody.innerHTML = buildConsentBodyHTML(data);
+                }
+
+                // Tandatangan & pengesahan ibu/bapa/penjaga
+                const pImg = $('prev-parent-sig-img');
+                const pEmpty = $('prev-parent-sig-empty');
+                if (pImg && pEmpty) {
+                    if (data.parentSignature) {
+                        pImg.src = data.parentSignature;
+                        pImg.classList.remove('hidden');
+                        pEmpty.classList.add('hidden');
+                    } else {
+                        pImg.removeAttribute('src');
+                        pImg.classList.add('hidden');
+                        pEmpty.classList.remove('hidden');
+                    }
+                }
+                setText('prev-signer-name', data.parentName);
+                setText('prev-signer-date', data.signerDate ? formatDateMY(data.signerDate) : '');
+
+                // Pengesahan pihak tadika
+                const oImg = $('prev-officer-sig-img');
+                const oEmpty = $('prev-officer-sig-empty');
+                if (oImg && oEmpty) {
+                    if (data.officerSignature) {
+                        oImg.src = data.officerSignature;
+                        oImg.classList.remove('hidden');
+                        oEmpty.classList.add('hidden');
+                    } else {
+                        oImg.removeAttribute('src');
+                        oImg.classList.add('hidden');
+                        oEmpty.classList.remove('hidden');
+                    }
+                }
+                setText('prev-officer-name', data.officerName);
+                setText('prev-officer-role', data.officerRole);
+                setText('prev-officer-date', data.officerDate ? formatDateMY(data.officerDate) : '');
+            }
+
+            function buildPlainTextLetter(data) {
+                const line = '____________________________';
+                const ageText = getChildAgeDisplay(data) || line;
+                const phoneLine = data.parentPhone ? `\nNo. Telefon: ${data.parentPhone}` : '';
+
+                let bodyText = '';
+                if (data.status === 'SETUJU') {
+                    const platforms = Array.isArray(data.platforms) && data.platforms.length > 0
+                        ? data.platforms
+                        : DEFAULT_PLATFORMS;
+                    bodyText = `Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada Tadika Alfaqeh Kidz untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi seperti:
+
+${platforms.map(p => `- ${p}`).join('\n')}
+
+Saya memahami bahawa gambar dan video ini mungkin digunakan dalam bahan pemasaran dan promosi bagi memperkenalkan aktiviti serta program Tadika Alfaqeh Kidz kepada umum. Saya juga mengesahkan bahawa saya tidak akan menuntut sebarang bayaran, pampasan, atau royalti atas penggunaan gambar dan video tersebut.
+
+Saya bersetuju bahawa pihak tadika akan menggunakan bahan ini secara profesional dan bertanggungjawab tanpa mengaibkan mana-mana pihak. Sekiranya pada bila-bila masa saya ingin menarik balik kebenaran ini, saya akan memaklumkan secara bertulis kepada pihak pengurusan tadika.
+
+Dengan ini, saya mengesahkan dan bersetuju dengan syarat-syarat yang dinyatakan dalam surat ini.`;
+                } else if (data.status === 'TIDAK SETUJU') {
+                    bodyText = `Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, tidak memberi kebenaran kepada Tadika Alfaqeh Kidz untuk menggunakan gambar dan video anak saya bagi tujuan promosi atau perkongsian di platform media sosial rasmi serta bahan pemasaran umum.
+
+Sekiranya pada bila-bila masa saya ingin mengemas kini keputusan kebenaran ini, saya akan memaklumkan secara bertulis kepada pihak pengurusan tadika.
+
+Dengan ini, saya mengesahkan keputusan saya seperti yang dinyatakan dalam surat ini.`;
+                } else {
+                    bodyText = '(Belum membuat pilihan kebenaran)';
+                }
+
+                return `SURAT AKUAN KEBENARAN PENGGUNAAN GAMBAR & VIDEO ANAK
+TADIKA ALFAQEH KIDZ
+
+Tarikh: ${data.letterDate ? formatDateMY(data.letterDate) : line}
+
+Nama Ibu/Bapa/Penjaga: ${data.parentName || line}
+No. Kad Pengenalan: ${data.parentIC || line}
+Nama Anak: ${data.childName || line}
+Umur: ${ageText}
+Cawangan: ${data.branch || line}${phoneLine}
+
+${bodyText}
+
+Tandatangan: ${data.parentSignature ? '[Tandatangan Digital]' : line}
+Nama Penuh: ${data.parentName || line}
+Tarikh: ${data.signerDate ? formatDateMY(data.signerDate) : line}
+
+---
+
+Pengesahan oleh Pihak Tadika
+
+Diterima oleh: ${data.officerName || line}
+Jawatan: ${data.officerRole || line}
+Tarikh: ${data.officerDate ? formatDateMY(data.officerDate) : line}
+
+---
+
+Surat ini boleh dicetak dan ditandatangani oleh ibu bapa sebelum dihantar ke pihak tadika sebagai rekod rasmi.`;
+            }
+
+            /* -------------------------------------------------
+             * 5. NAVIGASI TAB, SIMPAN, REKOD, EKSPORT & CETAK
+             * ------------------------------------------------- */
+
+            function switchTab(tabName) {
+                if ((tabName === 'records' || tabName === 'preview') && !isAdmin) {
+                    openAdminLoginModal(tabName);
+                    return;
+                }
+
+                const views = {
+                    form: $('view-form'),
+                    records: $('view-records'),
+                    preview: $('view-preview')
+                };
+
+                Object.keys(views).forEach(key => {
+                    if (views[key]) {
+                        views[key].classList.toggle('hidden', key !== tabName);
+                    }
+                    const btn = $(`tab-${key}`);
+                    if (!btn) return;
+                    if (key === tabName) {
+                        btn.className = 'tab-btn flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-brand-500 text-white shadow-sm';
+                    } else {
+                        btn.className = 'tab-btn flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-600 hover:bg-slate-100';
+                    }
+                });
+
+                if (tabName === 'form') {
+                    window.requestAnimationFrame(() => {
+                        if (parentPad) parentPad.resize();
+                        if (officerPad) officerPad.resize();
+                    });
+                } else if (tabName === 'records') {
+                    renderRecords();
+                } else if (tabName === 'preview') {
+                    updatePreview();
+                }
+            }
+
+            function saveRecord(openPreviewAfter) {
+                const parentName = ($('parentName') ? $('parentName').value : '').trim();
+                const parentIC = ($('parentIC') ? $('parentIC').value : '').trim();
+                const childName = ($('childName') ? $('childName').value : '').trim();
+                const childAge = $('childAge') ? $('childAge').value : '';
+                const branch = $('branch') ? $('branch').value : '';
+                const parentPhone = ($('parentPhone') ? $('parentPhone').value : '').trim();
+                const status = getSelectedStatus();
+                const signerDate = ($('signerDate') && $('signerDate').value) ? $('signerDate').value : getTodayISO();
+                const agreeChecked = Boolean($('parentAgreeCheck') && $('parentAgreeCheck').checked);
+
+                if (!parentName) {
+                    showToast('Sila isi Nama Ibu/Bapa/Penjaga.', 'error');
+                    if ($('parentName')) $('parentName').focus();
+                    return;
+                }
+                if (!parentIC || parentIC.replace(/\D/g, '').length < 6) {
+                    showToast('Sila masukkan No. Kad Pengenalan yang sah.', 'error');
+                    if ($('parentIC')) $('parentIC').focus();
+                    return;
+                }
+                if (!childName) {
+                    showToast('Sila isi Nama Anak.', 'error');
+                    if ($('childName')) $('childName').focus();
+                    return;
+                }
+                if (!childAge) {
+                    showToast('Sila pilih Umur anak.', 'error');
+                    if ($('childAge')) $('childAge').focus();
+                    return;
+                }
+                if (!branch) {
+                    showToast('Sila pilih Cawangan.', 'error');
+                    if ($('branch')) $('branch').focus();
+                    return;
+                }
+                if (!status) {
+                    showToast('Sila pilih sama ada Memberi Kebenaran atau Tidak Memberi Kebenaran.', 'error');
+                    const cardAgree = $('card-agree');
+                    if (cardAgree) cardAgree.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                const selectedPlatforms = status === 'SETUJU' ? getSelectedPlatforms() : [];
+                if (status === 'SETUJU' && selectedPlatforms.length === 0) {
+                    showToast('Sila pilih sekurang-kurangnya satu platform media sosial.', 'error');
+                    const box = $('consent-agree-box');
+                    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                if (!parentPad || parentPad.isEmpty()) {
+                    showToast('Sila turunkan Tandatangan Ibu/Bapa/Penjaga di Bahagian C.', 'error');
+                    const canvas = $('parentSigCanvas');
+                    if (canvas) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                if (!agreeChecked) {
+                    showToast('Sila tandakan kotak semak pengesahan di bawah tandatangan.', 'error');
+                    const chk = $('parentAgreeCheck');
+                    if (chk) chk.focus();
+                    return;
+                }
+
+                const records = loadRecordsFromStorage().slice();
+                const record = {
+                    id: (isAdmin && editingRecordId) ? editingRecordId : generateId(),
+                    savedAt: new Date().toISOString(),
+                    letterDate: signerDate,
+                    signerDate: signerDate,
+                    parentName: parentName,
+                    parentIC: parentIC,
+                    childName: childName,
+                    childAge: childAge,
+                    branch: branch,
+                    parentPhone: parentPhone,
+                    status: status,
+                    platforms: selectedPlatforms,
+                    parentSignature: parentPad.getDataUrl(),
+                    officerName: isAdmin && $('officerName') ? $('officerName').value.trim() : '',
+                    officerRole: isAdmin && $('officerRole') ? $('officerRole').value.trim() : '',
+                    officerDate: isAdmin && $('officerDate') ? $('officerDate').value : '',
+                    officerSignature: (isAdmin && officerPad) ? officerPad.getDataUrl() : ''
+                };
+
+                const existingIndex = (isAdmin && editingRecordId)
+                    ? records.findIndex(r => r.id === editingRecordId)
+                    : -1;
+
+                if (existingIndex >= 0) {
+                    records[existingIndex] = record;
+                    showToast(`Rekod "${childName}" berjaya dikemas kini.`, 'success');
+                } else {
+                    records.unshift(record);
+                    showToast(
+                        isAdmin ? `Rekod "${childName}" berjaya disimpan.` : 'Terima kasih! Borang anda telah berjaya dihantar.',
+                        'success'
+                    );
+                }
+
+                saveRecordsToStorage(records);
+
+                // Hantar salinan automatik ke Google Sheets jika URL telah ditetapkan
+                if (getGoogleSheetsUrl()) {
+                    sendRecordToGoogleSheets(record, true);
+                }
+
+                if (isAdmin) {
+                    saveLetterheadSettings();
+                    editingRecordId = null;
+                    setEditingBanner('');
+                    renderRecords();
+
+                    if (openPreviewAfter) {
+                        currentPreviewRecord = record;
+                        switchTab('preview');
+                    }
+                } else {
+                    // Mod Ibu Bapa: papar kad pengesahan terima kasih sahaja
+                    if ($('success-child-name')) $('success-child-name').textContent = childName;
+                    if ($('success-age-branch')) $('success-age-branch').textContent = `${childAge} • ${branch}`;
+                    if ($('success-parent-name')) $('success-parent-name').textContent = parentName;
+                    const statusEl = $('success-status');
+                    if (statusEl) {
+                        if (status === 'SETUJU') {
+                            statusEl.textContent = 'Memberi Kebenaran';
+                            statusEl.className = 'font-bold text-right text-emerald-700';
+                        } else {
+                            statusEl.textContent = 'Tidak Memberi Kebenaran';
+                            statusEl.className = 'font-bold text-right text-rose-700';
+                        }
+                    }
+                    if ($('success-date')) $('success-date').textContent = formatDateMY(signerDate);
+
+                    clearFormFieldsSilently();
+                    if ($('form-card')) $('form-card').classList.add('hidden');
+                    if ($('parent-submit-success')) $('parent-submit-success').classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            function renderRecords() {
+                if (!isAdmin) {
+                    clearSensitiveAdminDOM();
+                    return;
+                }
+
+                const records = loadRecordsFromStorage();
+                const searchTerm = ($('searchInput') ? $('searchInput').value : '').trim().toLowerCase();
+                const statusFilter = $('filterStatus') ? $('filterStatus').value : 'ALL';
+                const branchFilter = $('filterBranch') ? $('filterBranch').value : 'ALL';
+
+                const agreeCount = records.filter(r => r.status === 'SETUJU').length;
+                const declineCount = records.filter(r => r.status === 'TIDAK SETUJU').length;
+
+                if ($('records-badge')) $('records-badge').textContent = String(records.length);
+                if ($('stat-total')) $('stat-total').textContent = String(records.length);
+                if ($('stat-agree')) $('stat-agree').textContent = String(agreeCount);
+                if ($('stat-decline')) $('stat-decline').textContent = String(declineCount);
+
+                const filtered = records.filter(rec => {
+                    if (statusFilter !== 'ALL' && rec.status !== statusFilter) return false;
+                    if (branchFilter !== 'ALL' && rec.branch !== branchFilter) return false;
+                    if (!searchTerm) return true;
+                    const haystack = [
+                        rec.childName,
+                        rec.parentName,
+                        rec.parentIC,
+                        rec.parentPhone,
+                        getChildAgeDisplay(rec),
+                        rec.branch
+                    ].join(' ').toLowerCase();
+                    return haystack.includes(searchTerm);
+                });
+
+                const listEl = $('records-list');
+                if (!listEl) return;
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
+                            <p class="text-sm font-semibold text-slate-700">${records.length === 0 ? 'Belum ada rekod disimpan' : 'Tiada rekod sepadan dengan carian'}</p>
+                            <p class="text-xs text-slate-500 mt-1">${records.length === 0 ? 'Rekod yang dihantar oleh ibu bapa atau disimpan Admin akan dipaparkan di sini.' : 'Cuba tukar kata kunci carian atau tapisan di atas.'}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                listEl.innerHTML = '';
+                filtered.forEach(rec => {
+                    const isAgree = rec.status === 'SETUJU';
+                    const badgeClass = isAgree
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-rose-50 text-rose-700 border-rose-200';
+                    const badgeLabel = isAgree ? 'Memberi Kebenaran' : 'Tidak Memberi Kebenaran';
+                    const ageDisplay = getChildAgeDisplay(rec) || '-';
+                    const branchDisplay = rec.branch || '-';
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+                    card.innerHTML = `
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900 truncate">${escapeHtml(rec.childName || '-')}</h3>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">${badgeLabel}</span>
+                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200">${escapeHtml(branchDisplay)}</span>
+                            </div>
+                            <p class="text-xs text-slate-600">
+                                Penjaga: <strong class="font-semibold text-slate-800">${escapeHtml(rec.parentName || '-')}</strong>
+                                &bull; Umur: ${escapeHtml(ageDisplay)}
+                                &bull; Tarikh: ${escapeHtml(formatDateMY(rec.signerDate || rec.letterDate))}
+                            </p>
+                            <p class="text-[11px] text-slate-500">
+                                No. KP: ${escapeHtml(rec.parentIC || '-')}${rec.parentPhone ? ' &bull; Tel: ' + escapeHtml(rec.parentPhone) : ''}
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                            <button type="button" data-action="view"
+                                class="px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-semibold transition cursor-pointer">
+                                Lihat / Cetak
+                            </button>
+                            <button type="button" data-action="edit"
+                                class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                Sunting
+                            </button>
+                            <button type="button" data-action="delete"
+                                class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition cursor-pointer">
+                                Padam
+                            </button>
+                        </div>
+                    `;
+
+                    // Pendengar acara selamat tanpa inline onclick
+                    const viewBtn = card.querySelector('[data-action="view"]');
+                    const editBtn = card.querySelector('[data-action="edit"]');
+                    const delBtn = card.querySelector('[data-action="delete"]');
+
+                    if (viewBtn) {
+                        viewBtn.addEventListener('click', () => {
+                            currentPreviewRecord = rec;
+                            switchTab('preview');
+                        });
+                    }
+                    if (editBtn) {
+                        editBtn.addEventListener('click', () => loadRecordIntoForm(rec));
+                    }
+                    if (delBtn) {
+                        delBtn.addEventListener('click', () => {
+                            openConfirmModal(
+                                'Padam Rekod',
+                                `Adakah anda pasti mahu memadam rekod bagi "${rec.childName || 'murid ini'}"? Tindakan ini tidak boleh dikembalikan.`,
+                                () => {
+                                    const updated = loadRecordsFromStorage().filter(item => item.id !== rec.id);
+                                    saveRecordsToStorage(updated);
+                                    if (editingRecordId === rec.id) {
+                                        editingRecordId = null;
+                                        setEditingBanner('');
+                                    }
+                                    if (currentPreviewRecord && currentPreviewRecord.id === rec.id) {
+                                        currentPreviewRecord = null;
+                                    }
+                                    renderRecords();
+                                    updatePreview();
+                                    showToast('Rekod telah dipadam.', 'info');
+                                },
+                                'Ya, Padam'
+                            );
+                        });
+                    }
+
+                    listEl.appendChild(card);
+                });
+            }
+
+            function loadRecordIntoForm(record) {
+                if (!isAdmin) {
+                    openAdminLoginModal('records');
+                    return;
+                }
+                if (!record) return;
+
+                currentPreviewRecord = null;
+                editingRecordId = record.id;
+                setEditingBanner(record.childName || '-');
+
+                if ($('parentName')) $('parentName').value = record.parentName || '';
+                if ($('parentIC')) $('parentIC').value = record.parentIC || '';
+                if ($('childName')) $('childName').value = record.childName || '';
+                if ($('branch')) $('branch').value = record.branch || '';
+                if ($('parentPhone')) $('parentPhone').value = record.parentPhone || '';
+                if ($('signerDate')) $('signerDate').value = record.signerDate || record.letterDate || getTodayISO();
+
+                // Sokongan automatik bagi rekod lama yang mungkin menyimpan teks "childClass"
+                const ageSelect = $('childAge');
+                if (ageSelect) {
+                    ageSelect.querySelectorAll('option[data-legacy="true"]').forEach(opt => opt.remove());
+                    const ageVal = getChildAgeDisplay(record);
+                    if (ageVal) {
+                        const hasOption = Array.from(ageSelect.options).some(opt => opt.value === ageVal);
+                        if (!hasOption) {
+                            const legacyOpt = document.createElement('option');
+                            legacyOpt.value = ageVal;
+                            legacyOpt.textContent = ageVal;
+                            legacyOpt.setAttribute('data-legacy', 'true');
+                            ageSelect.appendChild(legacyOpt);
+                        }
+                        ageSelect.value = ageVal;
+                    } else {
+                        ageSelect.value = '';
+                    }
+                }
+
+                // Keputusan & platform
+                document.querySelectorAll('input[name="consentStatus"]').forEach(r => {
+                    r.checked = (r.value === record.status);
+                });
+                const savedPlatforms = Array.isArray(record.platforms) ? record.platforms : [];
+                document.querySelectorAll('input[name="platform"]').forEach(cb => {
+                    cb.checked = record.status === 'SETUJU'
+                        ? (savedPlatforms.length === 0 || savedPlatforms.includes(cb.value))
+                        : true;
+                });
+
+                if ($('parentAgreeCheck')) $('parentAgreeCheck').checked = true;
+
+                // Pengesahan pegawai
+                if ($('officerName')) $('officerName').value = record.officerName || '';
+                if ($('officerRole')) $('officerRole').value = record.officerRole || '';
+                if ($('officerDate')) $('officerDate').value = record.officerDate || '';
+
+                const officeDetails = $('office-details');
+                if (officeDetails && (record.officerName || record.officerRole || record.officerDate || record.officerSignature)) {
+                    officeDetails.open = true;
+                }
+
+                syncConsentVisibility();
+                switchTab('form');
+
+                window.requestAnimationFrame(() => {
+                    if (parentPad) parentPad.loadFromDataUrl(record.parentSignature || '');
+                    if (officerPad) officerPad.loadFromDataUrl(record.officerSignature || '');
+                    updatePreview();
+                });
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                showToast(`Rekod "${record.childName || ''}" dimuatkan untuk suntingan.`, 'info');
+            }
+
+            function resetFormConfirmed() {
+                currentPreviewRecord = null;
+                editingRecordId = null;
+                setEditingBanner('');
+                clearFormFieldsSilently();
+
+                const successCard = $('parent-submit-success');
+                const formCard = $('form-card');
+                if (successCard) successCard.classList.add('hidden');
+                if (formCard) formCard.classList.remove('hidden');
+
+                updatePreview();
+                showToast('Borang telah dikosongkan.', 'info');
+            }
+
+            function copyPlainText() {
+                if (!isAdmin) {
+                    showToast('Fungsi ini hanya untuk Admin.', 'error');
+                    openAdminLoginModal(null);
+                    return;
+                }
+                const text = buildPlainTextLetter(getCurrentPreviewData());
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                temp.setAttribute('readonly', '');
+                temp.style.position = 'fixed';
+                temp.style.left = '-9999px';
+                temp.style.top = '0';
+                document.body.appendChild(temp);
+                temp.focus();
+                temp.select();
+
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (err) {
+                    copied = false;
+                }
+                temp.remove();
+
+                if (copied) {
+                    showToast('Teks surat akuan berjaya disalin!', 'success');
+                } else {
+                    showToast('Gagal menyalin teks secara automatik pada pelayar ini.', 'error');
+                }
+            }
+
+            function exportCSV() {
+                if (!isAdmin) {
+                    showToast('Eksport CSV hanya dibenarkan untuk Admin.', 'error');
+                    openAdminLoginModal('records');
+                    return;
+                }
+                const records = loadRecordsFromStorage();
+                if (records.length === 0) {
+                    showToast('Tiada rekod untuk dieksport.', 'info');
+                    return;
+                }
+
+                const headers = [
+                    'Tarikh',
+                    'Nama Ibu/Bapa/Penjaga',
+                    'No. Kad Pengenalan',
+                    'No. Telefon',
+                    'Nama Anak',
+                    'Umur',
+                    'Cawangan',
+                    'Keputusan Kebenaran',
+                    'Platform Dipersetujui',
+                    'Diterima Oleh',
+                    'Jawatan',
+                    'Tarikh Diterima'
+                ];
+
+                const rows = [headers.map(csvSafeCell).join(',')];
+                records.forEach(r => {
+                    const row = [
+                        r.signerDate || r.letterDate || '',
+                        r.parentName || '',
+                        r.parentIC || '',
+                        r.parentPhone || '',
+                        r.childName || '',
+                        getChildAgeDisplay(r),
+                        r.branch || '',
+                        r.status === 'SETUJU' ? 'Memberi Kebenaran' : 'Tidak Memberi Kebenaran',
+                        r.status === 'SETUJU' && Array.isArray(r.platforms) ? r.platforms.join('; ') : '',
+                        r.officerName || '',
+                        r.officerRole || '',
+                        r.officerDate || ''
+                    ];
+                    rows.push(row.map(csvSafeCell).join(','));
+                });
+
+                const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `rekod_kebenaran_alfaqeh_kidz_${getTodayISO()}.csv`;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Fail CSV berjaya dimuat turun.', 'success');
+            }
+
+            function printLetter() {
+                if (!isAdmin) {
+                    showToast('Cetakan Surat A4 hanya dibenarkan untuk Admin.', 'error');
+                    openAdminLoginModal('preview');
+                    return;
+                }
+                updatePreview();
+                window.setTimeout(() => {
+                    try {
+                        window.print();
+                    } catch (err) {
+                        showToast('Sila gunakan fungsi cetak pelayar (Ctrl+P / Cmd+P).', 'info');
+                    }
+                }, 60);
+            }
+
+            /* -------------------------------------------------
+             * 6. PENDENGAR ACARA & PERMULAAN APLIKASI
+             * ------------------------------------------------- */
+
+            function bindEvents() {
+                // Navigasi tab
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = btn.getAttribute('data-tab');
+                        if (target) switchTab(target);
+                    });
+                });
+
+                // Utiliti atas
+                const copyTop = $('btn-copy-top');
+                if (copyTop) copyTop.addEventListener('click', copyPlainText);
+
+                const copyPreview = $('btn-copy-preview');
+                if (copyPreview) copyPreview.addEventListener('click', copyPlainText);
+
+                const resetTop = $('btn-reset-top');
+                if (resetTop) {
+                    resetTop.addEventListener('click', () => {
+                        openConfirmModal(
+                            'Kosongkan Borang',
+                            'Kosongkan semua ruangan borang ini? Rekod yang telah disimpan tidak akan dipadam.',
+                            resetFormConfirmed,
+                            'Ya, Kosongkan'
+                        );
+                    });
+                }
+
+                // Batal suntingan
+                const cancelEdit = $('btn-cancel-edit');
+                if (cancelEdit) {
+                    cancelEdit.addEventListener('click', () => {
+                        editingRecordId = null;
+                        currentPreviewRecord = null;
+                        setEditingBanner('');
+                        clearFormFieldsSilently();
+                        updatePreview();
+                        showToast('Suntingan dibatalkan.', 'info');
+                    });
+                }
+
+                // Format No. Kad Pengenalan secara automatik
+                const icEl = $('parentIC');
+                if (icEl) {
+                    icEl.addEventListener('input', () => {
+                        const formatted = formatIC(icEl.value);
+                        if (icEl.value !== formatted) {
+                            icEl.value = formatted;
+                        }
+                        currentPreviewRecord = null;
+                        updatePreview();
+                    });
+                }
+
+                // Segerakkan semua input borang ke pratonton secara langsung
+                ['parentName', 'childName', 'childAge', 'branch', 'parentPhone', 'signerDate', 'officerName', 'officerRole', 'officerDate']
+                    .forEach(id => {
+                        const el = $(id);
+                        if (!el) return;
+                        el.addEventListener('input', () => {
+                            currentPreviewRecord = null;
+                            updatePreview();
+                        });
+                        el.addEventListener('change', () => {
+                            currentPreviewRecord = null;
+                            updatePreview();
+                        });
+                    });
+
+                // Simpan tetapan kepala surat apabila diubah oleh Admin
+                ['lhAddress', 'lhPhone', 'lhEmail'].forEach(id => {
+                    const el = $(id);
+                    if (!el) return;
+                    el.addEventListener('input', () => {
+                        saveLetterheadSettings();
+                        updatePreview();
+                    });
+                });
+
+                // Tetapan & penyegerakan Google Sheets (Admin)
+                const gsUrlInput = $('gsWebAppUrl');
+                if (gsUrlInput) {
+                    gsUrlInput.addEventListener('input', saveGoogleSheetsUrl);
+                }
+                const btnGsPull = $('btn-gs-sync-pull');
+                if (btnGsPull) {
+                    btnGsPull.addEventListener('click', pullRecordsFromGoogleSheets);
+                }
+                const btnGsPushAll = $('btn-gs-sync-push-all');
+                if (btnGsPushAll) {
+                    btnGsPushAll.addEventListener('click', pushAllRecordsToGoogleSheets);
+                }
+
+                // Pilihan status kebenaran & platform
+                document.querySelectorAll('input[name="consentStatus"]').forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        currentPreviewRecord = null;
+                        syncConsentVisibility();
+                        updatePreview();
+                    });
+                });
+                document.querySelectorAll('input[name="platform"]').forEach(cb => {
+                    cb.addEventListener('change', () => {
+                        currentPreviewRecord = null;
+                        updatePreview();
+                    });
+                });
+
+                // Padam tandatangan
+                const clearParentBtn = $('btn-clear-parent-sig');
+                if (clearParentBtn) {
+                    clearParentBtn.addEventListener('click', () => {
+                        if (parentPad) parentPad.clear();
+                    });
+                }
+                const clearOfficerBtn = $('btn-clear-officer-sig');
+                if (clearOfficerBtn) {
+                    clearOfficerBtn.addEventListener('click', () => {
+                        if (officerPad) officerPad.clear();
+                    });
+                }
+
+                // Laraskan saiz kanvas tandatangan staf apabila Bahagian D dibuka
+                const officeDetails = $('office-details');
+                if (officeDetails) {
+                    officeDetails.addEventListener('toggle', () => {
+                        if (officeDetails.open && officerPad) {
+                            window.requestAnimationFrame(() => officerPad.resize());
+                        }
+                    });
+                }
+
+                // Butang tindakan borang & pratonton
+                const btnViewPreview = $('btn-view-preview');
+                if (btnViewPreview) {
+                    btnViewPreview.addEventListener('click', () => {
+                        if (!isAdmin) {
+                            openAdminLoginModal('preview');
+                            return;
+                        }
+                        currentPreviewRecord = null;
+                        switchTab('preview');
+                    });
+                }
+
+                const btnSaveRecord = $('btn-save-record');
+                if (btnSaveRecord) {
+                    btnSaveRecord.addEventListener('click', () => saveRecord(false));
+                }
+
+                const btnSaveAndPreview = $('btn-save-and-preview');
+                if (btnSaveAndPreview) {
+                    btnSaveAndPreview.addEventListener('click', () => {
+                        if (!isAdmin) {
+                            openAdminLoginModal('preview');
+                            return;
+                        }
+                        saveRecord(true);
+                    });
+                }
+
+                const btnBackToForm = $('btn-back-to-form');
+                if (btnBackToForm) btnBackToForm.addEventListener('click', () => switchTab('form'));
+
+                const btnPrint = $('btn-print');
+                if (btnPrint) btnPrint.addEventListener('click', printLetter);
+
+                const btnExportCSV = $('btn-export-csv');
+                if (btnExportCSV) btnExportCSV.addEventListener('click', exportCSV);
+
+                // Butang isi borang baharu selepas ibu bapa menghantar
+                const btnNewSub = $('btn-new-parent-submission');
+                if (btnNewSub) {
+                    btnNewSub.addEventListener('click', () => {
+                        if ($('parent-submit-success')) $('parent-submit-success').classList.add('hidden');
+                        if ($('form-card')) $('form-card').classList.remove('hidden');
+                        window.requestAnimationFrame(() => {
+                            if (parentPad) parentPad.resize();
+                        });
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                }
+
+                // Kawalan Log Masuk / Log Keluar / Tukar PIN Admin
+                const btnAdminLogin = $('btn-admin-login');
+                if (btnAdminLogin) btnAdminLogin.addEventListener('click', () => openAdminLoginModal(null));
+
+                const btnAdminLogout = $('btn-admin-logout');
+                if (btnAdminLogout) btnAdminLogout.addEventListener('click', logoutAdmin);
+
+                const btnChangePin = $('btn-admin-change-pin');
+                if (btnChangePin) btnChangePin.addEventListener('click', openChangePinModal);
+
+                const loginForm = $('admin-login-form');
+                if (loginForm) loginForm.addEventListener('submit', handleAdminLoginSubmit);
+
+                const loginCancel = $('admin-login-cancel');
+                if (loginCancel) loginCancel.addEventListener('click', closeAdminLoginModal);
+
+                const loginModal = $('admin-login-modal');
+                if (loginModal) {
+                    loginModal.addEventListener('click', (e) => {
+                        if (e.target === loginModal) closeAdminLoginModal();
+                    });
+                }
+
+                const togglePinBtn = $('btn-toggle-pin-visibility');
+                if (togglePinBtn) {
+                    togglePinBtn.addEventListener('click', () => {
+                        const pinInput = $('admin-pin-input');
+                        if (!pinInput) return;
+                        pinInput.type = pinInput.type === 'password' ? 'text' : 'password';
+                        pinInput.focus();
+                    });
+                }
+
+                const changePinForm = $('admin-change-pin-form');
+                if (changePinForm) changePinForm.addEventListener('submit', handleChangePinSubmit);
+
+                const changePinCancel = $('change-pin-cancel');
+                if (changePinCancel) changePinCancel.addEventListener('click', closeChangePinModal);
+
+                const changePinModal = $('admin-change-pin-modal');
+                if (changePinModal) {
+                    changePinModal.addEventListener('click', (e) => {
+                        if (e.target === changePinModal) closeChangePinModal();
+                    });
+                }
+
+                // Modal pengesahan tersuai
+                const confirmCancel = $('confirm-modal-cancel');
+                if (confirmCancel) confirmCancel.addEventListener('click', closeConfirmModal);
+
+                const confirmOk = $('confirm-modal-ok');
+                if (confirmOk) {
+                    confirmOk.addEventListener('click', () => {
+                        const fn = confirmCallback;
+                        closeConfirmModal();
+                        if (fn) fn();
+                    });
+                }
+
+                const confirmModal = $('confirm-modal');
+                if (confirmModal) {
+                    confirmModal.addEventListener('click', (e) => {
+                        if (e.target === confirmModal) closeConfirmModal();
+                    });
+                }
+
+                // Penapis & carian rekod
+                const searchInput = $('searchInput');
+                if (searchInput) searchInput.addEventListener('input', renderRecords);
+
+                const filterStatus = $('filterStatus');
+                if (filterStatus) filterStatus.addEventListener('change', renderRecords);
+
+                const filterBranch = $('filterBranch');
+                if (filterBranch) filterBranch.addEventListener('change', renderRecords);
+
+                // Tutup modal dengan kekunci Escape
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        closeConfirmModal();
+                        closeAdminLoginModal();
+                        closeChangePinModal();
+                    }
+                });
+
+                // Laras semula kanvas tandatangan apabila skrin diubah saiz
+                let resizeTimer = null;
+                window.addEventListener('resize', () => {
+                    if (resizeTimer) window.clearTimeout(resizeTimer);
+                    resizeTimer = window.setTimeout(() => {
+                        if (parentPad) parentPad.resize();
+                        if (officerPad) officerPad.resize();
+                    }, 120);
+                });
+
+                // Pastikan pratonton sentiasa dikemas kini sebelum cetak hanya jika Admin (cth: Ctrl+P)
+                window.addEventListener('beforeprint', () => {
+                    if (isAdmin) updatePreview();
+                });
+            }
+
+            function initApp() {
+                if (appInitialized) return;
+                appInitialized = true;
+
+                try {
+                    const signerDateEl = $('signerDate');
+                    if (signerDateEl && !signerDateEl.value) {
+                        signerDateEl.value = getTodayISO();
+                    }
+
+                    loadLetterheadSettings();
+                    loadGoogleSheetsUrl();
+
+                    parentPad = new SignaturePad('parentSigCanvas', () => {
+                        currentPreviewRecord = null;
+                        updatePreview();
+                    });
+                    officerPad = new SignaturePad('officerSigCanvas', () => {
+                        currentPreviewRecord = null;
+                        updatePreview();
+                    });
+
+                    bindEvents();
+                    syncConsentVisibility();
+                    updateAdminUI();
+                    renderRecords();
+                    updatePreview();
+                } catch (err) {
+                    console.error('Ralat memulakan aplikasi:', err);
+                    showToast('Berlaku ralat kecil semasa memuatkan aplikasi. Sila muat semula halaman.', 'error');
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+
+            window.addEventListener('load', () => {
+                if (parentPad) parentPad.resize();
+                if (officerPad) officerPad.resize();
+            });
+        })();
+    </script>
+</body>
+</html>
