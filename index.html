@@ -496,32 +496,8 @@
                     <!-- Ayat Kebenaran Penuh Asal (HANYA MUNCUL JIKA PILIH "MEMBERI KEBENARAN") -->
                     <div id="consent-agree-box" class="hidden mt-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 p-4 sm:p-5 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-3 fade-in">
                         <p>
-                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi seperti:
+                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi tadika.
                         </p>
-
-                        <!-- Senarai 5 Platform Asal (boleh disemak mengikut pilihan ibu bapa) -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 py-1 pl-1">
-                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
-                                <input type="checkbox" name="platform" value="Facebook" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                                <span class="font-medium text-slate-800">Facebook</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
-                                <input type="checkbox" name="platform" value="Instagram" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                                <span class="font-medium text-slate-800">Instagram</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
-                                <input type="checkbox" name="platform" value="TikTok" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                                <span class="font-medium text-slate-800">TikTok</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition">
-                                <input type="checkbox" name="platform" value="Laman web rasmi" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                                <span class="font-medium text-slate-800">Laman web rasmi</span>
-                            </label>
-                            <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-emerald-200/80 hover:border-emerald-400 cursor-pointer transition sm:col-span-2">
-                                <input type="checkbox" name="platform" value="Bahan promosi lain yang berkaitan" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                                <span class="font-medium text-slate-800">Bahan promosi lain yang berkaitan</span>
-                            </label>
-                        </div>
 
                         <p>
                             Saya memahami bahawa gambar dan video ini mungkin digunakan dalam bahan pemasaran dan promosi bagi memperkenalkan aktiviti serta program Tadika Alfaqeh Kidz kepada umum. Saya juga mengesahkan bahawa saya tidak akan menuntut sebarang bayaran, pampasan, atau royalti atas penggunaan gambar dan video tersebut.
@@ -1955,8 +1931,7 @@
             }
 
             function getSelectedPlatforms() {
-                return Array.from(document.querySelectorAll('input[name="platform"]:checked'))
-                    .map(cb => cb.value);
+                return [];
             }
 
             function syncConsentVisibility() {
@@ -2103,17 +2078,10 @@
                 }
 
                 if (status === 'SETUJU') {
-                    const platforms = Array.isArray(data.platforms) && data.platforms.length > 0
-                        ? data.platforms
-                        : DEFAULT_PLATFORMS;
-                    const listItems = platforms.map(p => `<li>${escapeHtml(p)}</li>`).join('');
                     return `
                         <p>
-                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi seperti:
+                            Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada <strong>Tadika Alfaqeh Kidz</strong> untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi tadika.
                         </p>
-                        <ul class="list-disc pl-7 space-y-0.5 my-2">
-                            ${listItems}
-                        </ul>
                         <p>
                             Saya memahami bahawa gambar dan video ini mungkin digunakan dalam bahan pemasaran dan promosi bagi memperkenalkan aktiviti serta program Tadika Alfaqeh Kidz kepada umum. Saya juga mengesahkan bahawa saya tidak akan menuntut sebarang bayaran, pampasan, atau royalti atas penggunaan gambar dan video tersebut.
                         </p>
@@ -2246,12 +2214,7 @@
 
                 let bodyText = '';
                 if (data.status === 'SETUJU') {
-                    const platforms = Array.isArray(data.platforms) && data.platforms.length > 0
-                        ? data.platforms
-                        : DEFAULT_PLATFORMS;
-                    bodyText = `Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada Tadika Alfaqeh Kidz untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi seperti:
-
-${platforms.map(p => `- ${p}`).join('\n')}
+                    bodyText = `Dengan ini, saya, selaku ibu/bapa/penjaga kepada anak yang dinyatakan di atas, memberi kebenaran kepada Tadika Alfaqeh Kidz untuk menggunakan gambar dan video anak saya bagi tujuan promosi dan dokumentasi di platform media sosial rasmi tadika.
 
 Saya memahami bahawa gambar dan video ini mungkin digunakan dalam bahan pemasaran dan promosi bagi memperkenalkan aktiviti serta program Tadika Alfaqeh Kidz kepada umum. Saya juga mengesahkan bahawa saya tidak akan menuntut sebarang bayaran, pampasan, atau royalti atas penggunaan gambar dan video tersebut.
 
@@ -2384,13 +2347,7 @@ Surat ini boleh dicetak dan ditandatangani oleh ibu bapa sebelum dihantar ke pih
                     if (cardAgree) cardAgree.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     return;
                 }
-                const selectedPlatforms = status === 'SETUJU' ? getSelectedPlatforms() : [];
-                if (status === 'SETUJU' && selectedPlatforms.length === 0) {
-                    showToast('Sila pilih sekurang-kurangnya satu platform media sosial.', 'error');
-                    const box = $('consent-agree-box');
-                    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return;
-                }
+                const selectedPlatforms = [];
                 if (!parentPad || parentPad.isEmpty()) {
                     showToast('Sila turunkan Tandatangan Ibu/Bapa/Penjaga di Bahagian C.', 'error');
                     const canvas = $('parentSigCanvas');
